@@ -104,16 +104,20 @@ state_lookup <- tibble(
 #   show_col_types = FALSE
 # )
 # ts_raw   <- read_csv("data/bls_timeseries.csv", show_col_types = FALSE)
-# oews_nat <- read_csv(
-#   "data/bls_oews_national.csv",
-#   col_types = cols(area = col_character(), occ_code = col_character(), .default = col_guess()),
-#   show_col_types = FALSE
-# )
-# oews_msa <- read_csv(
-#   "data/bls_oews_msa.csv",
-#   col_types = cols(area = col_character(), occ_code = col_character(), .default = col_guess()),
-#   show_col_types = FALSE
-# )
+
+# LOADED OUR NATIONAL DATA SET - ALEENA
+ oews_nat <- read_csv(
+   "data/bls_oews_national.csv",
+   col_types = cols(area = col_character(), occ_code = col_character(), .default = col_guess()),
+   show_col_types = FALSE
+ )
+
+# LOADED OUR METROPOLITAN DATA SET - ALEENA
+ oews_msa <- read_csv(
+   "data/bls_oews_msa.csv",
+   col_types = cols(area = col_character(), occ_code = col_character(), .default = col_guess()),
+   show_col_types = FALSE
+ )
 
 
 # --- END STEP 1a -------------------------------------------------------------
@@ -129,11 +133,254 @@ state_lookup <- tibble(
 #     quits_to_layoffs, workers_per_estab, spread_ratio, pay_skew, Metro Pay Premium)
 # --- YOUR CODE HERE (STEP 1b: Clean, Audit & Engineer Features) --------------
 
-
+#SUMMARY STATISTICS/DATA AUDIT - ALEENA
+ 
+ glimpse(oews_nat)
+ glimpse(oews_msa)
+ 
+ count(oews_nat, o_group)
+ count(oews_msa, o_group)
+ 
+ # Checked whether either dataset includes a year column - ALEENA
+ names(oews_nat)
+ names(oews_msa)
+ 
+ # Found missing values by column - ALEENA
+ oews_nat %>%
+   summarise(across(everything(), ~ sum(is.na(.x))))
+ 
+ oews_msa %>%
+   summarise(across(everything(), ~ sum(is.na(.x))))
+ 
+ # Missingness - ALEENA
+ audit_fields <- c(
+   "a_mean",
+   "a_median",
+   "a_pct10",
+   "a_pct90",
+   "tot_emp",
+   "loc_quotient"
+ )
+ 
+ oews_nat %>%
+   filter(o_group == "detailed") %>%
+   summarise(
+     across(all_of(audit_fields), ~ sum(is.na(.x)))
+   )
+ 
+ oews_msa %>%
+   filter(o_group == "detailed") %>%
+   summarise(
+     across(all_of(audit_fields), ~ sum(is.na(.x)))
+   )
+ 
+ # DATA CLEANING - ALEENA
+ 
+ # Keeping only individual occupations and clean display labels - ALEENA
+ national_clean <- oews_nat %>%
+   filter(o_group == "detailed") %>%
+   mutate(
+     area = as.character(area),
+     occ_title = str_squish(occ_title)
+   )
+ 
+ metro_clean <- oews_msa %>%
+   filter(o_group == "detailed") %>%
+   mutate(
+     area = as.character(area),
+     occ_title = str_squish(occ_title),
+     area_title = str_squish(area_title)
+   )
+ 
+ # Checking how many detailed rows remain - ALEENA
+ nrow(national_clean)
+ nrow(metro_clean)
+ 
+ # FEATURE ENGINEERING - ALEENA
+ national_clean <- national_clean %>%
+   mutate(
+     # Only calculate gaps when both percentiles are usable.
+     valid_percentiles =
+       !is.na(a_pct10) &
+       !is.na(a_pct90) &
+       a_pct10 > 0 &
+       a_pct90 >= a_pct10,
+     
+     dollar_gap = if_else(
+       valid_percentiles,
+       a_pct90 - a_pct10,
+       NA_real_
+     ),
+     
+     spread_ratio = if_else(
+       valid_percentiles,
+       a_pct90 / na_if(a_pct10, 0),
+       NA_real_
+     ),
+     
+     pay_skew = if_else(
+       !is.na(a_mean) & !is.na(a_median) & a_median > 0,
+       (a_mean - a_median) / na_if(a_median, 0),
+       NA_real_
+     )
+   )
+ 
+ # CHECK JOIN KEYS - ALEENA
+ national_duplicates <- national_clean %>%
+   count(occ_code) %>%
+   filter(n > 1)
+ 
+ metro_duplicates <- metro_clean %>%
+   count(area, occ_code) %>%
+   filter(n > 1)
+ 
+ # Stop if duplicate keys need investigation.
+ stopifnot(nrow(national_duplicates) == 0)
+ stopifnot(nrow(metro_duplicates) == 0)
+ 
+ # NATIONAL BENCHMARK - ALEENA
+ national_benchmark <- national_clean %>%
+   transmute(
+     occ_code,
+     national_match = TRUE,
+     a_median_nat = a_median
+   )
+ 
+ # JOIN DATASETS - ALEENA
+ metro_joined <- metro_clean %>%
+   rename(a_median_msa = a_median) %>%
+   left_join(national_benchmark, by = "occ_code") %>%
+   mutate(
+     national_match = replace_na(national_match, FALSE),
+     
+     metro_pay_premium = if_else(
+       !is.na(a_median_msa) & a_median_msa > 0 &
+         !is.na(a_median_nat) & a_median_nat > 0,
+       100 * (a_median_msa - a_median_nat) /
+         na_if(a_median_nat, 0),
+       NA_real_
+     ),
+     
+     # Flag eligible rows without dropping them from shared data.
+     regression_eligible =
+       !is.na(metro_pay_premium) &
+       !is.na(loc_quotient) &
+       loc_quotient > 0 &
+       !is.na(tot_emp) &
+       tot_emp >= 500
+   )
+ 
+ # Confirm that the join did not multiply rows.
+ stopifnot(nrow(metro_joined) == nrow(metro_clean))
+ 
+ metro_joined %>%
+   select(
+     area_title,
+     occ_title,
+     a_median_msa,
+     a_median_nat,
+     metro_pay_premium,
+     loc_quotient,
+     regression_eligible
+   ) %>%
+   head(10)
+ 
+ # DATA AUDIT TABLE - ALEENA
+ audit_table <- tibble(
+   check = c(
+     "National summary rows excluded",
+     "Metro summary rows excluded",
+     "National detailed rows missing annual median",
+     "National detailed rows missing either wage percentile",
+     "Metro detailed rows missing annual median",
+     "Metro detailed rows missing employment",
+     "Metro detailed rows missing location quotient",
+     "National duplicate occupation keys",
+     "Metro duplicate area-occupation keys",
+     "Metro rows without a national occupation match",
+     "Valid metro-national wage comparisons",
+     "Rows eligible for baseline regression"
+   ),
+   
+   count = c(
+     nrow(oews_nat) - nrow(national_clean),
+     nrow(oews_msa) - nrow(metro_clean),
+     sum(is.na(national_clean$a_median)),
+     sum(
+       is.na(national_clean$a_pct10) |
+         is.na(national_clean$a_pct90)
+     ),
+     sum(is.na(metro_clean$a_median)),
+     sum(is.na(metro_clean$tot_emp)),
+     sum(is.na(metro_clean$loc_quotient)),
+     nrow(national_duplicates),
+     nrow(metro_duplicates),
+     sum(!metro_joined$national_match),
+     sum(!is.na(metro_joined$metro_pay_premium)),
+     sum(metro_joined$regression_eligible)
+   ),
+   
+   decision = c(
+     "Keep detailed occupations to avoid double-counting.",
+     "Keep detailed occupations to avoid double-counting.",
+     "Retain rows; exclude from median rankings.",
+     "Retain rows; exclude from percentile-gap analysis.",
+     "Retain rows; wage premium is unavailable.",
+     "Retain rows; exclude from employment-cutoff regression.",
+     "Retain rows; exclude from concentration regression.",
+     "Require unique national occupation keys before joining.",
+     "Require unique metro-occupation keys.",
+     "Retain metro rows; national comparison is unavailable.",
+     "Require positive, non-missing metro and national medians.",
+     "Require valid premium, positive concentration, and employment >= 500."
+   )
+ )
+ 
+ # FEATURE ENGINEERING TABLE - ALEENA
+ feature_table <- tribble(
+   ~variable, ~formula, ~interpretation,
+   
+   "valid_percentiles",
+   "Both percentiles present; a_pct10 > 0; a_pct90 >= a_pct10",
+   "Identifies usable wage-percentile pairs.",
+   
+   "dollar_gap",
+   "a_pct90 - a_pct10",
+   "Annual dollar difference between the 90th and 10th percentiles.",
+   
+   "spread_ratio",
+   "a_pct90 / a_pct10",
+   "How many times the 90th-percentile wage exceeds the 10th-percentile wage.",
+   
+   "pay_skew",
+   "(a_mean - a_median) / a_median",
+   "Difference between mean and median wages relative to the median.",
+   
+   "metro_pay_premium",
+   "100 × (a_median_msa - a_median_nat) / a_median_nat",
+   "Percentage above or below the national median for the same occupation.",
+   
+   "regression_eligible",
+   "Valid premium; loc_quotient > 0; tot_emp >= 500",
+   "Flags the baseline regression sample without removing other rows."
+ )
+ 
+ # OVERVIEW KPI VALUES - ALEENA
+ kpi_occupations <- n_distinct(national_clean$occ_code)
+ 
+ kpi_metros <- n_distinct(metro_clean$area)
+ 
+ kpi_comparisons <- sum(
+   !is.na(metro_joined$metro_pay_premium)
+ )
+ 
 # --- END STEP 1b -------------------------------------------------------------
 
 # TODO: Replace with real dropdown choices from your cleaned dataset (e.g., sort(unique(qcew_clean$industry_clean)))
-filter_choices <- c("TODO: Load your data in STEP 1")
+ filter_choices <- national_clean %>%
+   arrange(occ_title) %>%
+   select(occ_title, occ_code) %>%
+   deframe()
 
 # ==============================================================================
 # TODO (STEP 2): RUN YOUR STATISTICAL HYPOTHESIS TEST (Task 5A)
@@ -430,13 +677,26 @@ ui <- dashboardPage(
         fluidRow(
           box(
             width = 12, status = "primary",
-            h3("TODO: Your Project Title Here (BLS Labor Market Data Story)", style = "margin-top: 0; font-weight: 600;"),
-            p("TODO: Briefly state your Task 1 Focus Area (e.g., Wages/Inflation/Turnover, Industry Spotlight, Geographic Divide, or Career Earnings) and which 2+ BLS datasets you are analyzing.",
+            h3("Occupational Wages Across the United States",style = "margin-top: 0; font-weight: 600;"),
+            p("Our focus is Career Earnings & Pay Gaps. We use national and metropolitan Occupational Employment and Wage Statistics (OEWS) datasets from the U.S. Bureau of Labor Statistics to compare annual wages, wage distributions, and local job concentration.",
               style = "color: #4a5568;"),
             tags$ol(
-              tags$li("TODO: Research Question 1..."),
-              tags$li("TODO: Research Question 2..."),
-              tags$li("TODO: Research Question 3...")
+              tags$li(
+                "Which detailed occupations have the highest and lowest
+     reported annual median wages nationally?"
+              ),
+              tags$li(
+                "How does median pay for the same occupation vary across
+     metropolitan areas compared with the national median?"
+              ),
+              tags$li(
+                "Which occupations have the largest wage gaps between
+     the 10th and 90th percentiles?"
+              ),
+              tags$li(
+                "Within occupations, is greater metropolitan employment
+     concentration associated with a higher wage premium?"
+              )
             )
           )
         ),
@@ -453,13 +713,13 @@ ui <- dashboardPage(
           box(
             title = "Data Cleaning & Audit Summary (Task 2)",
             status = "warning", solidHeader = TRUE, width = 6,
-            p("TODO: Summarize how you handled missing values (e.g., 2025-10-01 NAs or OEWS suppression), non-county 000/999 rows, territories, and o_group filtering."),
+            p("We preserve area and occupation identifiers as text and keep only detailed occupations to avoid double-counting. Annual wage columns support comparisons across occupations with different work schedules. Missing wages remain NA rather than being replaced with zero. Suppression and top-coding can limit wage comparisons; the cleaned NA values alone do not identify their cause. Duplicate keys are checked before joining. Regression eligibility requires valid wages, a positive location quotient, and at least 500 workers. Missingness counts overlap and should not be added together."),
             tableOutput("audit_table")
           ),
           box(
             title = "Engineered Features Summary (Task 2)",
             status = "success", solidHeader = TRUE, width = 6,
-            p("TODO: List the derived features you created (e.g., Real_Wage, workers_per_estab, spread_ratio, Metro Pay Premium)."),
+            p("We calculate dollar wage gaps, percentile spread ratios, pay skew, and metro pay premiums relative to national occupational medians. Wages are not adjusted for local living costs. Wage percentiles do not directly measure experience or seniority, and the concentration-pay analysis measures association rather than causation."),
             tableOutput("features_table")
           )
         )
@@ -618,37 +878,54 @@ ui <- dashboardPage(
 # ==============================================================================
 # TODO (STEP 6): FILL IN YOUR SERVER LOGIC (REACTIVES, CHARTS, TABLES, PREDICT)
 # ==============================================================================
-server <- function(input, output, session) {
-
-  # --- TAB 1 OUTPUTS (Overview & Data Audit) ---------------------------------
-  output$kpi_overview_1 <- renderValueBox({
-    # TODO: Replace with a real dataset count (e.g., comma(nrow(qcew_clean)))
-    valueBox("TODO", "Dataset 1 Clean Rows", color = "light-blue", width = NULL)
-  })
-  output$kpi_overview_2 <- renderValueBox({
-    # TODO: Replace with a second dataset count (e.g., comma(nrow(ts_wide)))
-    valueBox("TODO", "Dataset 2 Clean Rows", color = "teal", width = NULL)
-  })
-  output$kpi_overview_3 <- renderValueBox({
-    # TODO: Replace with a third high-level KPI (e.g., number of industries, metros, or years)
-    valueBox("TODO", "Groups / Time Span", color = "purple", width = NULL)
-  })
-
-  output$audit_table <- renderTable({
-    # TODO (Task 2): Build a summary tibble of your real audit counts (raw vs. dropped vs. clean)
-    tibble(
-      `Audit Check` = c("TODO: Missing values / 2025-10-01 NAs", "TODO: Non-county / territory / o_group filter"),
-      Result        = c("Add your counts here", "Add your counts here")
-    )
-  }, striped = TRUE, width = "100%")
-
-  output$features_table <- renderTable({
-    # TODO (Task 2): List the derived features you engineered and what each measures
-    tibble(
-      Feature = c("TODO: Feature 1", "TODO: Feature 2"),
-      Meaning = c("Explain what Feature 1 measures", "Explain what Feature 2 measures")
-    )
-  }, striped = TRUE, width = "100%")
+ server <- function(input, output, session) {
+   
+   # --- TAB 1 OUTPUTS (Overview & Data Audit) -------------------------------
+   
+   output$kpi_overview_1 <- renderValueBox({
+     valueBox(
+       value = format(kpi_occupations, big.mark = ","),
+       subtitle = "Detailed Occupations",
+       color = "light-blue",
+       width = NULL
+     )
+   })
+   
+   output$kpi_overview_2 <- renderValueBox({
+     valueBox(
+       value = format(kpi_metros, big.mark = ","),
+       subtitle = "Metropolitan Areas",
+       color = "teal",
+       width = NULL
+     )
+   })
+   
+   output$kpi_overview_3 <- renderValueBox({
+     valueBox(
+       value = format(kpi_comparisons, big.mark = ","),
+       subtitle = "Valid Metro–Occupation Wage Comparisons",
+       color = "purple",
+       width = NULL
+     )
+   })
+   
+   output$audit_table <- renderTable({
+     audit_table %>%
+       rename(
+         `Audit Check` = check,
+         Count = count,
+         `Cleaning Decision` = decision
+       )
+   }, striped = TRUE, width = "100%")
+   
+   output$features_table <- renderTable({
+     feature_table %>%
+       rename(
+         Feature = variable,
+         Formula = formula,
+         Meaning = interpretation
+       )
+   }, striped = TRUE, width = "100%")
 
   # --- TAB 2 OUTPUTS (Interactive Explorer, Task 3 & 6+ Charts) --------------
   # TODO: Create a reactive() that filters your cleaned dataset using input$selected_industry / input$min_emp
