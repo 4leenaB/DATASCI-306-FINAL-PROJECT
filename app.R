@@ -375,7 +375,19 @@ state_lookup <- tibble(
  )
  
 # --- END STEP 1b -------------------------------------------------------------
-
+ # Geographic pay analysis - Sean
+ geo_data <- metro_joined |>
+   rename(
+     a_median = a_median_msa,
+     national_median = a_median_nat,
+     pay_premium = metro_pay_premium
+   ) |>
+   left_join(
+     national_clean |>
+       select(occ_code, national_mean = a_mean),
+     by = 'occ_code'
+   )
+ 
 # TODO: Replace with real dropdown choices from your cleaned dataset (e.g., sort(unique(qcew_clean$industry_clean)))
  filter_choices <- national_clean %>%
    arrange(occ_title) %>%
@@ -747,11 +759,7 @@ ui <- dashboardPage(
             plotOutput("chart_1", height = 340),
             p(tags$b("Insight: "), "TODO: Explain what Chart 1 reveals and note your BLS US000 verification check.", style = "margin-top: 8px; color: #4a5568;")
           ),
-          box(
-            title = "Task 3 Summary Table (Typical County vs. Typical Worker)",
-            status = "info", solidHeader = TRUE, width = 5,
-            tableOutput("task3_table")
-          )
+          # DELETED 
         ),
 
         # Charts 2 & 3
@@ -762,14 +770,52 @@ ui <- dashboardPage(
             plotOutput("chart_2", height = 330),
             p(tags$b("Insight: "), "TODO: Write your plain-English insight for Chart 2.", style = "margin-top: 8px; color: #4a5568;")
           ),
+          
           box(
-            title = "Chart 3: TODO (e.g., Calendar Heatmap or Faceted Small Multiples)",
-            status = "primary", solidHeader = TRUE, width = 6,
-            plotOutput("chart_3", height = 330),
-            p(tags$b("Insight: "), "TODO: Write your plain-English insight for Chart 3.", style = "margin-top: 8px; color: #4a5568;")
+            title = 'Chart 3: Geographic Pay Differences by Occupation',
+            status = 'primary', solidHeader = TRUE, width = 12,
+            selectInput(
+              'geo_jobs',
+              'Select occupations:',
+              choices = sort(unique(geo_data$occ_title)),
+              selected = c(
+                'Software Developers',
+                'Registered Nurses',
+                'Accountants and Auditors',
+                'Mechanical Engineers',
+                'Marketing Managers'
+              ),
+              multiple = TRUE
+            ),
+            plotOutput('chart_3', height = 400),
+            p(tags$b('Insight: '),
+              'For the five default occupations, most metropolitan areas have median wages below the national median. However, geographic wage differences vary considerably across occupations.',
+              style = 'margin-top: 8px; color: #4a5568;')
           )
         ),
-
+        
+        # Weighted vs. Unweighted Wage Comparison
+        fluidRow(
+          box(
+            title = 'Weighted vs. Unweighted Wage Comparison',
+            status = 'info', solidHeader = TRUE, width = 12,
+            plotOutput('weighted_chart', height = 350),
+            tableOutput('task3_table'),
+            p(tags$b('Insight: '),
+              'For the five default occupations, employment-weighted mean wages are higher than the unweighted median of metropolitan mean wages and are closer to the national BLS mean wages. Software developers and marketing managers exhibit the largest gaps, at 26.44% and 24.08%, respectively, suggesting that employment may be concentrated in higher-paying metropolitan areas. Differences from the national benchmark may reflect missing data and the exclusion of nonmetropolitan areas. Additionally, because the comparison uses a median and a mean, the observed gaps cannot be attributed solely to employment weighting.',
+              style = 'margin-top: 8px; color: #4a5568;'),
+            p(
+              tags$b('Benchmark Source: '),
+              tags$a(
+                'U.S. Bureau of Labor Statistics - National OEWS Data Tables',
+                href = 'https://www.bls.gov/oes/tables.htm',
+                target = '_blank'
+              ),
+              style = 'font-size: 12px; color: #4a5568;'
+            )
+          )
+        ),
+          
         # Charts 4 & 5
         fluidRow(
           box(
@@ -789,13 +835,31 @@ ui <- dashboardPage(
         # Chart 6
         fluidRow(
           box(
-            title = "Chart 6: TODO (e.g., Choropleth Map, Treemap, or Beeswarm Plot)",
-            status = "primary", solidHeader = TRUE, width = 12,
-            plotOutput("chart_6", height = 340),
-            p(tags$b("Insight: "), "TODO: Write your plain-English insight for Chart 6.", style = "margin-top: 8px; color: #4a5568;")
+            title = 'Chart 6: Geographic Pay Premiums by Occupation',
+            status = 'primary', solidHeader = TRUE, width = 12,
+            selectInput(
+              'geo_metros',
+              'Select metropolitan areas:',
+              choices = sort(unique(geo_data$area_title)),
+              selected = c(
+                'Ann Arbor, MI',
+                'Atlanta-Sandy Springs-Roswell, GA',
+                'Chicago-Naperville-Elgin, IL-IN',
+                'Detroit-Warren-Dearborn, MI',
+                'Los Angeles-Long Beach-Anaheim, CA',
+                'New York-Newark-Jersey City, NY-NJ',
+                'San Francisco-Oakland-Fremont, CA',
+                'Seattle-Tacoma-Bellevue, WA'
+              ),
+              multiple = TRUE
+            ),
+            plotOutput('chart_6', height = 450),
+            p(tags$b('Insight: '),
+              'Among the default selections, San Francisco consistently shows positive pay premiums across all five occupations, with registered nurses earning approximately twice the national median wage. However, these wages are not adjusted for local living costs.',
+              style = 'margin-top: 8px; color: #4a5568;')
+            )
           )
-        )
-      ),
+        ),
 
       # =======================================================================
       # TAB 3: HYPOTHESIS TEST, LINEAR MODEL (lm) & LIVE PREDICTOR (Task 5)
@@ -945,23 +1009,141 @@ ui <- dashboardPage(
   })
 
   output$task3_table <- renderTable({
-    # TODO (Task 3): Group by industry/category and compute unweighted median, weighted average, and % gap
-    tibble(
-      Group = "TODO: Group by industry or category",
-      `Unweighted Median` = "TODO",
-      `Weighted Average`  = "TODO",
-      `Gap (%)`           = "TODO"
-    )
-  }, striped = TRUE, width = "100%")
+    req(input$geo_jobs)
+    
+    geo_data |>
+      filter(
+        occ_title %in% input$geo_jobs,
+        !is.na(a_mean),
+        !is.na(national_mean),
+        !is.na(tot_emp),
+        tot_emp > 0
+      ) |>
+      group_by(occ_title) |>
+      summarise(
+        n_metros = n_distinct(area_title),
+        unweighted_median = median(a_mean),
+        weighted_mean = weighted.mean(a_mean, tot_emp),
+        national_benchmark = first(national_mean),
+        .groups = 'drop'
+      ) |>
+      mutate(
+        unweighted_diff = abs(unweighted_median - national_benchmark),
+        weighted_diff = abs(weighted_mean - national_benchmark),
+        gap_pct = 100 * (weighted_mean - unweighted_median) / unweighted_median
+      ) |>
+      rename(
+        'Occupation' = occ_title,
+        'Metro Areas' = n_metros,
+        'Unweighted Median ($)' = unweighted_median,
+        'Weighted Mean ($)' = weighted_mean,
+        'National Mean ($)' = national_benchmark,
+        'Unweighted Diff ($)' = unweighted_diff,
+        'Weighted Diff ($)' = weighted_diff,
+        'Gap (%)' = gap_pct
+      )
+  }, striped = TRUE, width = '100%', digits = 2)
+  
+  output$weighted_chart <- renderPlot({
+    req(input$geo_jobs)
+    geo_data |>
+      filter(
+        occ_title %in% input$geo_jobs,
+        !is.na(a_mean),
+        !is.na(national_mean),
+        !is.na(tot_emp),
+        tot_emp > 0
+      ) |>
+      group_by(occ_title) |>
+      summarise(
+        unweighted_median = median(a_mean),
+        weighted_mean = weighted.mean(a_mean, tot_emp),
+        national_benchmark = first(national_mean),
+        .groups = 'drop'
+      ) |>
+      pivot_longer(
+        cols = c(unweighted_median, weighted_mean, national_benchmark),
+        names_to = 'metric',
+        values_to = 'wage'
+      ) |>
+      mutate(
+        metric = factor(
+          metric,
+          levels = c('unweighted_median', 'weighted_mean', 'national_benchmark'),
+          labels = c('Unweighted Median', 'Weighted Mean', 'National Mean')
+        )
+      ) |>
+      ggplot(aes(x = wage, y = occ_title, fill = metric)) +
+      geom_col(position = 'dodge') +
+      scale_x_continuous(labels = scales::label_dollar()) +
+      labs(
+        title = 'Weighted vs. Unweighted Annual Wages',
+        subtitle = 'Metropolitan wage estimates compared to national wages',
+        x = 'Annual Wage ($)',
+        y = 'Occupation',
+        fill = 'Wage Metric',
+        caption = 'Source: BLS Occupational Employment and Wage Statistics'
+      ) +
+      theme_minimal() +
+      theme(legend.position = 'bottom')
+  }, res = 96)
+  
 
   # TODO: Replace each placeholder_plot(...) below with your real ggplot2 charts!
   output$chart_1 <- renderPlot({ placeholder_plot("TODO: Add Chart 1 (e.g., Violin + Boxplot + Weighted Mean)") }, res = 96)
   output$chart_2 <- renderPlot({ placeholder_plot("TODO: Add Chart 2 (e.g., Indexed Line or Histogram + Density)") }, res = 96)
-  output$chart_3 <- renderPlot({ placeholder_plot("TODO: Add Chart 3 (e.g., Calendar Heatmap or Faceted Small Multiples)") }, res = 96)
+  output$chart_3 <- renderPlot({
+    req(input$geo_jobs)
+    geo_data |>
+      filter(
+        occ_title %in% input$geo_jobs,
+        !is.na(pay_premium)
+      ) |>
+      ggplot(aes(x = pay_premium, y = occ_title)) +
+      geom_boxplot(fill = 'steelblue', alpha = 0.6) +
+      geom_vline(xintercept = 0, linetype = 'dashed') +
+      labs(
+        title = 'Geographic Pay Differences by Occupation',
+        subtitle = 'Metropolitan wages compared to national median wages',
+        x = 'Pay Premium (%)',
+        y = 'Occupation',
+        caption = 'Source: BLS Occupational Employment and Wage Statistics'
+      ) +
+      theme_minimal()
+  }, res = 96)  
   output$chart_4 <- renderPlot({ placeholder_plot("TODO: Add Chart 4 (e.g., Dumbbell Range or Horizontal Bar Chart)") }, res = 96)
   output$chart_5 <- renderPlot({ placeholder_plot("TODO: Add Chart 5 (e.g., Scatter / Bubble Plot or State Density)") }, res = 96)
-  output$chart_6 <- renderPlot({ placeholder_plot("TODO: Add Chart 6 (e.g., Choropleth Map, Treemap, or Beeswarm Plot)") }, res = 96)
-
+  output$chart_6 <- renderPlot({
+    req(input$geo_jobs, input$geo_metros)
+    
+    geo_data |>
+      filter(
+        occ_title %in% input$geo_jobs,
+        area_title %in% input$geo_metros,
+        !is.na(pay_premium)
+      ) |>
+      ggplot(aes(x = area_title, y = occ_title, fill = pay_premium)) +
+      geom_tile(color = 'white') +
+      geom_text(aes(label = paste0(round(pay_premium, 1), '%'))) +
+      scale_fill_gradient2(
+        low = 'lightcoral',
+        mid = 'white',
+        high = 'steelblue',
+        midpoint = 0
+      ) +
+      labs(
+        title = 'Geographic Pay Premiums by Occupation',
+        subtitle = 'Metropolitan median wages relative to national medians',
+        x = 'Metropolitan Area',
+        y = 'Occupation',
+        fill = 'Pay Premium (%)',
+        caption = 'Source: BLS Occupational Employment and Wage Statistics'
+      ) +
+      theme_minimal() +
+      theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  }, res = 96)
+  
+  
   # --- TAB 3A OUTPUT: STATISTICAL HYPOTHESIS TEST (Task 5A) ------------------
   output$hypothesis_test_table <- renderTable({
     # TODO: Replace with your real t.test(), aov(), chisq.test(), or cor.test() results
