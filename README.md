@@ -2,7 +2,7 @@
 
 ## Occupational Wages Across the United States
 
-**Team Members:** [Insert names]
+**Team Members:** Aleena Bacorro, Sabina Begum, Jintong He, and Sean Park
 
 ## Project Overview
 
@@ -12,7 +12,7 @@ Our project explores career earnings and pay gaps across occupations and metropo
 
 - **GitHub Repository:** https://github.com/4leenaB/DATASCI-306-FINAL-PROJECT
 - **Video Presentation:** [To be added]
-- **Posit Connect Cloud Dashboard:** [To be added]
+- **Posit Connect Cloud Dashboard:** https://01a25cec-2d4d-8c7e-5c5b-7350a4be64e0.share.connect.posit.cloud/
 
 ## Data Source
 
