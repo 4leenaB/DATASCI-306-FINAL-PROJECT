@@ -11,7 +11,7 @@ Our project explores career earnings and pay gaps across occupations and metropo
 ## Submission Links
 
 - **GitHub Repository:** https://github.com/4leenaB/DATASCI-306-FINAL-PROJECT
-- **Video Presentation:** [To be added]
+- **Video Presentation:** https://drive.google.com/file/d/1f9jWTPfVziiJZh5h8XGwUJy-TEsm0WDX/view?usp=sharing
 - **Posit Connect Cloud Dashboard:** https://01a25cec-2d4d-8c7e-5c5b-7350a4be64e0.share.connect.posit.cloud/
 
 ## Data Source
