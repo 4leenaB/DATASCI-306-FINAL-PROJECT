@@ -106,18 +106,18 @@ state_lookup <- tibble(
 # ts_raw   <- read_csv("data/bls_timeseries.csv", show_col_types = FALSE)
 
 # LOADED OUR NATIONAL DATA SET - ALEENA
- oews_nat <- read_csv(
-   "data/bls_oews_national.csv",
-   col_types = cols(area = col_character(), occ_code = col_character(), .default = col_guess()),
-   show_col_types = FALSE
- )
+oews_nat <- read_csv(
+  "data/bls_oews_national.csv",
+  col_types = cols(area = col_character(), occ_code = col_character(), .default = col_guess()),
+  show_col_types = FALSE
+)
 
 # LOADED OUR METROPOLITAN DATA SET - ALEENA
- oews_msa <- read_csv(
-   "data/bls_oews_msa.csv",
-   col_types = cols(area = col_character(), occ_code = col_character(), .default = col_guess()),
-   show_col_types = FALSE
- )
+oews_msa <- read_csv(
+  "data/bls_oews_msa.csv",
+  col_types = cols(area = col_character(), occ_code = col_character(), .default = col_guess()),
+  show_col_types = FALSE
+)
 
 
 # --- END STEP 1a -------------------------------------------------------------
@@ -134,265 +134,265 @@ state_lookup <- tibble(
 # --- YOUR CODE HERE (STEP 1b: Clean, Audit & Engineer Features) --------------
 
 #SUMMARY STATISTICS/DATA AUDIT - ALEENA
- 
- glimpse(oews_nat)
- glimpse(oews_msa)
- 
- count(oews_nat, o_group)
- count(oews_msa, o_group)
- 
- # Checked whether either dataset includes a year column - ALEENA
- names(oews_nat)
- names(oews_msa)
- 
- # Found missing values by column - ALEENA
- oews_nat %>%
-   summarise(across(everything(), ~ sum(is.na(.x))))
- 
- oews_msa %>%
-   summarise(across(everything(), ~ sum(is.na(.x))))
- 
- # Missingness - ALEENA
- audit_fields <- c(
-   "a_mean",
-   "a_median",
-   "a_pct10",
-   "a_pct90",
-   "tot_emp",
-   "loc_quotient"
- )
- 
- oews_nat %>%
-   filter(o_group == "detailed") %>%
-   summarise(
-     across(all_of(audit_fields), ~ sum(is.na(.x)))
-   )
- 
- oews_msa %>%
-   filter(o_group == "detailed") %>%
-   summarise(
-     across(all_of(audit_fields), ~ sum(is.na(.x)))
-   )
- 
- # DATA CLEANING - ALEENA
- 
- # Keeping only individual occupations and clean display labels - ALEENA
- national_clean <- oews_nat %>%
-   filter(o_group == "detailed") %>%
-   mutate(
-     area = as.character(area),
-     occ_title = str_squish(occ_title)
-   )
- 
- metro_clean <- oews_msa %>%
-   filter(o_group == "detailed") %>%
-   mutate(
-     area = as.character(area),
-     occ_title = str_squish(occ_title),
-     area_title = str_squish(area_title)
-   )
- 
- # Checking how many detailed rows remain - ALEENA
- nrow(national_clean)
- nrow(metro_clean)
- 
- # FEATURE ENGINEERING - ALEENA
- national_clean <- national_clean %>%
-   mutate(
-     # Only calculate gaps when both percentiles are usable.
-     valid_percentiles =
-       !is.na(a_pct10) &
-       !is.na(a_pct90) &
-       a_pct10 > 0 &
-       a_pct90 >= a_pct10,
-     
-     dollar_gap = if_else(
-       valid_percentiles,
-       a_pct90 - a_pct10,
-       NA_real_
-     ),
-     
-     spread_ratio = if_else(
-       valid_percentiles,
-       a_pct90 / na_if(a_pct10, 0),
-       NA_real_
-     ),
-     
-     pay_skew = if_else(
-       !is.na(a_mean) & !is.na(a_median) & a_median > 0,
-       (a_mean - a_median) / na_if(a_median, 0),
-       NA_real_
-     )
-   )
- 
- # CHECK JOIN KEYS - ALEENA
- national_duplicates <- national_clean %>%
-   count(occ_code) %>%
-   filter(n > 1)
- 
- metro_duplicates <- metro_clean %>%
-   count(area, occ_code) %>%
-   filter(n > 1)
- 
- # Stop if duplicate keys need investigation.
- stopifnot(nrow(national_duplicates) == 0)
- stopifnot(nrow(metro_duplicates) == 0)
- 
- # NATIONAL BENCHMARK - ALEENA
- national_benchmark <- national_clean %>%
-   transmute(
-     occ_code,
-     national_match = TRUE,
-     a_median_nat = a_median
-   )
- 
- # JOIN DATASETS - ALEENA
- metro_joined <- metro_clean %>%
-   rename(a_median_msa = a_median) %>%
-   left_join(national_benchmark, by = "occ_code") %>%
-   mutate(
-     national_match = replace_na(national_match, FALSE),
-     
-     metro_pay_premium = if_else(
-       !is.na(a_median_msa) & a_median_msa > 0 &
-         !is.na(a_median_nat) & a_median_nat > 0,
-       100 * (a_median_msa - a_median_nat) /
-         na_if(a_median_nat, 0),
-       NA_real_
-     ),
-     
-     # Flag eligible rows without dropping them from shared data.
-     regression_eligible =
-       !is.na(metro_pay_premium) &
-       !is.na(loc_quotient) &
-       loc_quotient > 0 &
-       !is.na(tot_emp) &
-       tot_emp >= 500
-   )
- 
- # Confirm that the join did not multiply rows.
- stopifnot(nrow(metro_joined) == nrow(metro_clean))
- 
- metro_joined %>%
-   select(
-     area_title,
-     occ_title,
-     a_median_msa,
-     a_median_nat,
-     metro_pay_premium,
-     loc_quotient,
-     regression_eligible
-   ) %>%
-   head(10)
- 
- # DATA AUDIT TABLE - ALEENA
- audit_table <- tibble(
-   check = c(
-     "National summary rows excluded",
-     "Metro summary rows excluded",
-     "National detailed rows missing annual median",
-     "National detailed rows missing either wage percentile",
-     "Metro detailed rows missing annual median",
-     "Metro detailed rows missing employment",
-     "Metro detailed rows missing location quotient",
-     "National duplicate occupation keys",
-     "Metro duplicate area-occupation keys",
-     "Metro rows without a national occupation match",
-     "Valid metro-national wage comparisons",
-     "Rows eligible for baseline regression"
-   ),
-   
-   count = c(
-     nrow(oews_nat) - nrow(national_clean),
-     nrow(oews_msa) - nrow(metro_clean),
-     sum(is.na(national_clean$a_median)),
-     sum(
-       is.na(national_clean$a_pct10) |
-         is.na(national_clean$a_pct90)
-     ),
-     sum(is.na(metro_clean$a_median)),
-     sum(is.na(metro_clean$tot_emp)),
-     sum(is.na(metro_clean$loc_quotient)),
-     nrow(national_duplicates),
-     nrow(metro_duplicates),
-     sum(!metro_joined$national_match),
-     sum(!is.na(metro_joined$metro_pay_premium)),
-     sum(metro_joined$regression_eligible)
-   ),
-   
-   decision = c(
-     "Keep detailed occupations to avoid double-counting.",
-     "Keep detailed occupations to avoid double-counting.",
-     "Retain rows; exclude from median rankings.",
-     "Retain rows; exclude from percentile-gap analysis.",
-     "Retain rows; wage premium is unavailable.",
-     "Retain rows; exclude from employment-cutoff regression.",
-     "Retain rows; exclude from concentration regression.",
-     "Require unique national occupation keys before joining.",
-     "Require unique metro-occupation keys.",
-     "Retain metro rows; national comparison is unavailable.",
-     "Require positive, non-missing metro and national medians.",
-     "Require valid premium, positive concentration, and employment >= 500."
-   )
- )
- 
- # FEATURE ENGINEERING TABLE - ALEENA
- feature_table <- tribble(
-   ~variable, ~formula, ~interpretation,
-   
-   "valid_percentiles",
-   "Both percentiles present; a_pct10 > 0; a_pct90 >= a_pct10",
-   "Identifies usable wage-percentile pairs.",
-   
-   "dollar_gap",
-   "a_pct90 - a_pct10",
-   "Annual dollar difference between the 90th and 10th percentiles.",
-   
-   "spread_ratio",
-   "a_pct90 / a_pct10",
-   "How many times the 90th-percentile wage exceeds the 10th-percentile wage.",
-   
-   "pay_skew",
-   "(a_mean - a_median) / a_median",
-   "Difference between mean and median wages relative to the median.",
-   
-   "metro_pay_premium",
-   "100 × (a_median_msa - a_median_nat) / a_median_nat",
-   "Percentage above or below the national median for the same occupation.",
-   
-   "regression_eligible",
-   "Valid premium; loc_quotient > 0; tot_emp >= 500",
-   "Flags the baseline regression sample without removing other rows."
- )
- 
- # OVERVIEW KPI VALUES - ALEENA
- kpi_occupations <- n_distinct(national_clean$occ_code)
- 
- kpi_metros <- n_distinct(metro_clean$area)
- 
- kpi_comparisons <- sum(
-   !is.na(metro_joined$metro_pay_premium)
- )
- 
+
+glimpse(oews_nat)
+glimpse(oews_msa)
+
+count(oews_nat, o_group)
+count(oews_msa, o_group)
+
+# Checked whether either dataset includes a year column - ALEENA
+names(oews_nat)
+names(oews_msa)
+
+# Found missing values by column - ALEENA
+oews_nat %>%
+  summarise(across(everything(), ~ sum(is.na(.x))))
+
+oews_msa %>%
+  summarise(across(everything(), ~ sum(is.na(.x))))
+
+# Missingness - ALEENA
+audit_fields <- c(
+  "a_mean",
+  "a_median",
+  "a_pct10",
+  "a_pct90",
+  "tot_emp",
+  "loc_quotient"
+)
+
+oews_nat %>%
+  filter(o_group == "detailed") %>%
+  summarise(
+    across(all_of(audit_fields), ~ sum(is.na(.x)))
+  )
+
+oews_msa %>%
+  filter(o_group == "detailed") %>%
+  summarise(
+    across(all_of(audit_fields), ~ sum(is.na(.x)))
+  )
+
+# DATA CLEANING - ALEENA
+
+# Keeping only individual occupations and clean display labels - ALEENA
+national_clean <- oews_nat %>%
+  filter(o_group == "detailed") %>%
+  mutate(
+    area = as.character(area),
+    occ_title = str_squish(occ_title)
+  )
+
+metro_clean <- oews_msa %>%
+  filter(o_group == "detailed") %>%
+  mutate(
+    area = as.character(area),
+    occ_title = str_squish(occ_title),
+    area_title = str_squish(area_title)
+  )
+
+# Checking how many detailed rows remain - ALEENA
+nrow(national_clean)
+nrow(metro_clean)
+
+# FEATURE ENGINEERING - ALEENA
+national_clean <- national_clean %>%
+  mutate(
+    # Only calculate gaps when both percentiles are usable.
+    valid_percentiles =
+      !is.na(a_pct10) &
+      !is.na(a_pct90) &
+      a_pct10 > 0 &
+      a_pct90 >= a_pct10,
+    
+    dollar_gap = if_else(
+      valid_percentiles,
+      a_pct90 - a_pct10,
+      NA_real_
+    ),
+    
+    spread_ratio = if_else(
+      valid_percentiles,
+      a_pct90 / na_if(a_pct10, 0),
+      NA_real_
+    ),
+    
+    pay_skew = if_else(
+      !is.na(a_mean) & !is.na(a_median) & a_median > 0,
+      (a_mean - a_median) / na_if(a_median, 0),
+      NA_real_
+    )
+  )
+
+# CHECK JOIN KEYS - ALEENA
+national_duplicates <- national_clean %>%
+  count(occ_code) %>%
+  filter(n > 1)
+
+metro_duplicates <- metro_clean %>%
+  count(area, occ_code) %>%
+  filter(n > 1)
+
+# Stop if duplicate keys need investigation.
+stopifnot(nrow(national_duplicates) == 0)
+stopifnot(nrow(metro_duplicates) == 0)
+
+# NATIONAL BENCHMARK - ALEENA
+national_benchmark <- national_clean %>%
+  transmute(
+    occ_code,
+    national_match = TRUE,
+    a_median_nat = a_median
+  )
+
+# JOIN DATASETS - ALEENA
+metro_joined <- metro_clean %>%
+  rename(a_median_msa = a_median) %>%
+  left_join(national_benchmark, by = "occ_code") %>%
+  mutate(
+    national_match = replace_na(national_match, FALSE),
+    
+    metro_pay_premium = if_else(
+      !is.na(a_median_msa) & a_median_msa > 0 &
+        !is.na(a_median_nat) & a_median_nat > 0,
+      100 * (a_median_msa - a_median_nat) /
+        na_if(a_median_nat, 0),
+      NA_real_
+    ),
+    
+    # Flag eligible rows without dropping them from shared data.
+    regression_eligible =
+      !is.na(metro_pay_premium) &
+      !is.na(loc_quotient) &
+      loc_quotient > 0 &
+      !is.na(tot_emp) &
+      tot_emp >= 500
+  )
+
+# Confirm that the join did not multiply rows.
+stopifnot(nrow(metro_joined) == nrow(metro_clean))
+
+metro_joined %>%
+  select(
+    area_title,
+    occ_title,
+    a_median_msa,
+    a_median_nat,
+    metro_pay_premium,
+    loc_quotient,
+    regression_eligible
+  ) %>%
+  head(10)
+
+# DATA AUDIT TABLE - ALEENA
+audit_table <- tibble(
+  check = c(
+    "National summary rows excluded",
+    "Metro summary rows excluded",
+    "National detailed rows missing annual median",
+    "National detailed rows missing either wage percentile",
+    "Metro detailed rows missing annual median",
+    "Metro detailed rows missing employment",
+    "Metro detailed rows missing location quotient",
+    "National duplicate occupation keys",
+    "Metro duplicate area-occupation keys",
+    "Metro rows without a national occupation match",
+    "Valid metro-national wage comparisons",
+    "Rows eligible for baseline regression"
+  ),
+  
+  count = c(
+    nrow(oews_nat) - nrow(national_clean),
+    nrow(oews_msa) - nrow(metro_clean),
+    sum(is.na(national_clean$a_median)),
+    sum(
+      is.na(national_clean$a_pct10) |
+        is.na(national_clean$a_pct90)
+    ),
+    sum(is.na(metro_clean$a_median)),
+    sum(is.na(metro_clean$tot_emp)),
+    sum(is.na(metro_clean$loc_quotient)),
+    nrow(national_duplicates),
+    nrow(metro_duplicates),
+    sum(!metro_joined$national_match),
+    sum(!is.na(metro_joined$metro_pay_premium)),
+    sum(metro_joined$regression_eligible)
+  ),
+  
+  decision = c(
+    "Keep detailed occupations to avoid double-counting.",
+    "Keep detailed occupations to avoid double-counting.",
+    "Retain rows; exclude from median rankings.",
+    "Retain rows; exclude from percentile-gap analysis.",
+    "Retain rows; wage premium is unavailable.",
+    "Retain rows; exclude from employment-cutoff regression.",
+    "Retain rows; exclude from concentration regression.",
+    "Require unique national occupation keys before joining.",
+    "Require unique metro-occupation keys.",
+    "Retain metro rows; national comparison is unavailable.",
+    "Require positive, non-missing metro and national medians.",
+    "Require valid premium, positive concentration, and employment >= 500."
+  )
+)
+
+# FEATURE ENGINEERING TABLE - ALEENA
+feature_table <- tribble(
+  ~variable, ~formula, ~interpretation,
+  
+  "valid_percentiles",
+  "Both percentiles present; a_pct10 > 0; a_pct90 >= a_pct10",
+  "Identifies usable wage-percentile pairs.",
+  
+  "dollar_gap",
+  "a_pct90 - a_pct10",
+  "Annual dollar difference between the 90th and 10th percentiles.",
+  
+  "spread_ratio",
+  "a_pct90 / a_pct10",
+  "How many times the 90th-percentile wage exceeds the 10th-percentile wage.",
+  
+  "pay_skew",
+  "(a_mean - a_median) / a_median",
+  "Difference between mean and median wages relative to the median.",
+  
+  "metro_pay_premium",
+  "100 × (a_median_msa - a_median_nat) / a_median_nat",
+  "Percentage above or below the national median for the same occupation.",
+  
+  "regression_eligible",
+  "Valid premium; loc_quotient > 0; tot_emp >= 500",
+  "Flags the baseline regression sample without removing other rows."
+)
+
+# OVERVIEW KPI VALUES - ALEENA
+kpi_occupations <- n_distinct(national_clean$occ_code)
+
+kpi_metros <- n_distinct(metro_clean$area)
+
+kpi_comparisons <- sum(
+  !is.na(metro_joined$metro_pay_premium)
+)
+
 # --- END STEP 1b -------------------------------------------------------------
- # Geographic pay analysis - Sean
- geo_data <- metro_joined |>
-   rename(
-     a_median = a_median_msa,
-     national_median = a_median_nat,
-     pay_premium = metro_pay_premium
-   ) |>
-   left_join(
-     national_clean |>
-       select(occ_code, national_mean = a_mean),
-     by = 'occ_code'
-   )
- 
+# Geographic pay analysis - Sean
+geo_data <- metro_joined |>
+  rename(
+    a_median = a_median_msa,
+    national_median = a_median_nat,
+    pay_premium = metro_pay_premium
+  ) |>
+  left_join(
+    national_clean |>
+      select(occ_code, national_mean = a_mean),
+    by = 'occ_code'
+  )
+
 # TODO: Replace with real dropdown choices from your cleaned dataset (e.g., sort(unique(qcew_clean$industry_clean)))
- filter_choices <- national_clean %>%
-   arrange(occ_title) %>%
-   select(occ_title, occ_code) %>%
-   deframe()
+filter_choices <- national_clean %>%
+  arrange(occ_title) %>%
+  select(occ_title, occ_code) %>%
+  deframe()
 
 # ==============================================================================
 # TODO (STEP 2): RUN YOUR STATISTICAL HYPOTHESIS TEST (Task 5A)
@@ -406,6 +406,22 @@ state_lookup <- tibble(
 #   my_test_summary <- broom::tidy(my_test)
 # --- YOUR CODE HERE (STEP 2: Statistical Hypothesis Test) --------------------
 
+rq4_jobs <- c("Software Developers", "Registered Nurses",
+              "Accountants and Auditors", "Mechanical Engineers",
+              "Marketing Managers")
+#selecting the occupations depicted in Chart 3
+
+rq4_data <- geo_data |>
+  filter(regression_eligible, occ_title %in% rq4_jobs)
+#filter for eligible rows and job names that's one of our selected 5 occupations
+
+rq4_tests <- rq4_data |>
+  group_by(occ_title) |>
+  group_modify(~ tidy(cor.test(log2(.x$loc_quotient), .x$pay_premium)) |>
+                 mutate(n = nrow(.x))) |>
+  ungroup()
+#finding the correlation between metropolitan employment concentration and wage premium, for each job separately
+#to reduce the skewness we observe in loc_quotient, we take log2 of each value
 
 # --- END STEP 2 --------------------------------------------------------------
 
@@ -415,9 +431,9 @@ state_lookup <- tibble(
 # ==============================================================================
 ui <- dashboardPage(
   skin = "blue",
-
+  
   dashboardHeader(title = "BLS Final Project", titleWidth = 260),
-
+  
   dashboardSidebar(
     width = 260,
     div(class = "sidebar-section-label", "Navigation"),
@@ -427,7 +443,7 @@ ui <- dashboardPage(
       menuItem("Data Story & Charts",    tabName = "charts",   icon = icon("chart-bar")),
       menuItem("Test, lm() & Predictor", tabName = "model",    icon = icon("calculator"))
     ),
-
+    
     # --- Sidebar Filters for Tab 2 (Charts) ---
     # TODO (STEP 4A): Customize these inputs to match your chosen focus area & charts
     conditionalPanel(
@@ -439,7 +455,7 @@ ui <- dashboardPage(
         sliderInput("min_emp", "Minimum County Employment", min = 0, max = 5000, value = 50, step = 50)
       )
     ),
-
+    
     # --- Sidebar Note for Tab 3 (Model) ---
     conditionalPanel(
       condition = "input.tabs == 'model'",
@@ -450,13 +466,13 @@ ui <- dashboardPage(
           style = "font-size: 12px; color: #475569; margin-bottom: 0;")
       )
     ),
-
+    
     div(
       class = "sidebar-footer-note",
       "Source: U.S. Bureau of Labor Statistics (BLS)."
     )
   ),
-
+  
   dashboardBody(
     # --------------------------------------------------------------------------
     # PRE-BUILT RESPONSIVE CSS & JS (OPTIONAL TO EDIT)
@@ -678,7 +694,7 @@ ui <- dashboardPage(
         });
       "))
     ),
-
+    
     tabItems(
       # =======================================================================
       # TAB 1: OVERVIEW & DATA AUDIT (Task 1 & Task 2)
@@ -712,7 +728,7 @@ ui <- dashboardPage(
             )
           )
         ),
-
+        
         # Side-by-side KPI cards (always use width = NULL inside .kpi-row)
         div(
           class = "kpi-row",
@@ -720,7 +736,7 @@ ui <- dashboardPage(
           valueBoxOutput("kpi_overview_2", width = NULL),
           valueBoxOutput("kpi_overview_3", width = NULL)
         ),
-
+        
         fluidRow(
           box(
             title = "Data Cleaning & Audit Summary (Task 2)",
@@ -736,7 +752,7 @@ ui <- dashboardPage(
           )
         )
       ),
-
+      
       # =======================================================================
       # TAB 2: INTERACTIVE DATA STORY & CHARTS (Task 3 + Task 4: 6+ Chart Types)
       # TODO (STEP 4B): Wire your 6+ distinct ggplot2 charts & written insights
@@ -750,48 +766,25 @@ ui <- dashboardPage(
           valueBoxOutput("kpi_weighted_avg", width = NULL),
           valueBoxOutput("kpi_unweighted_med", width = NULL)
         ),
-
+        
         # Chart 1 + Task 3 Summary Table
         fluidRow(
           box(
-            title = "Chart 1: Highest and Lowest Median Wages by Occupation",
-            status = "primary", solidHeader = TRUE, width = 12,
-            fluidRow(
-              column(4, radioButtons("rq1_dir", "Show:",
-                                     choices = c("Highest paying" = "high", "Lowest paying" = "low"), inline = TRUE)),
-              column(4, sliderInput("rq1_n", "Number of occupations:", min = 5, max = 25, value = 10)),
-              column(4, sliderInput("rq1_min_emp", "Minimum national employment:",
-                                    min = 0, max = 100000, value = 10000, step = 5000))
-            ),
-            plotOutput("chart_1", height = 400),
-            p(tags$b("Insight (RQ1): "), "Among occupations with at least 10,000 workers, the highest national median wages
-              are in medical specialties, executive and management roles, and aviation. Family Medicine Physicians lead at 
-              about $240,000, and six of the top ten occupations exceed $200,000. Selecting 'Lowest paying' shows the bottom 
-              of the range, which is dominated by food service, retail, childcare, and entertainment service jobs, with medians 
-              of roughly $30,000 to $35,000. Thus, the top occupation earns about eight times the typical pay of the lowest, 
-              showing how widely typical earnings differ across occupations.", 
-              style = "margin-top: 8px; color: #4a5568;")
+            title = "Chart 1 (Task 3 - Weighted vs. Unweighted): e.g., Violin + Boxplot + Weighted Mean",
+            status = "primary", solidHeader = TRUE, width = 7,
+            plotOutput("chart_1", height = 340),
+            p(tags$b("Insight: "), "TODO: Explain what Chart 1 reveals and note your BLS US000 verification check.", style = "margin-top: 8px; color: #4a5568;")
           ),
+          # DELETED 
         ),
-
+        
         # Charts 2 & 3
         fluidRow(
           box(
-            title = "Chart 2: Distribution of Wage Gaps Across Occupations",
+            title = "Chart 2: TODO (e.g., Indexed Line or Histogram + Density)",
             status = "primary", solidHeader = TRUE, width = 6,
-            selectInput("rq3_metric", "Gap measure:",
-                        choices = c("Spread ratio (90th / 10th)" = "spread_ratio",
-                                    "Dollar gap ($)" = "dollar_gap")),
-            sliderInput("rq3_bins", "Number of bins:", min = 10, max = 80, value = 40),
             plotOutput("chart_2", height = 330),
-            p(tags$b("Insight (RQ3): "), "The distribution of wage gaps is right-skewed, 
-              indicating that most occupations have small differences between the 
-              annual wages of their 10th and 90th percentiles, while a few have much 
-              larger gaps. Some occupations experience wage differences over $150,000, 
-              suggesting that most fields have moderate wage gaps, but certain areas 
-              face significant wage inequality. Comparing the spread ratio and the 
-              dollar gap reveals different aspects of this inequality.", 
-              style = "margin-top: 8px; color: #4a5568;")
+            p(tags$b("Insight: "), "TODO: Write your plain-English insight for Chart 2.", style = "margin-top: 8px; color: #4a5568;")
           ),
           
           box(
@@ -838,37 +831,27 @@ ui <- dashboardPage(
             )
           )
         ),
-          
+        
         # Charts 4 & 5
         fluidRow(
           box(
-            title = "Chart 4: Widest Wage Gaps (10th vs. 90th Percentile)",
-            status = "primary", solidHeader = TRUE, width = 12,
-            radioButtons("rq3_rank", "Rank by:",
-                         choices = c("Dollar gap" = "dollar_gap", "Spread ratio" = "spread_ratio"),
-                         inline = TRUE),
-            sliderInput("rq3_n", "Number of occupations:", min = 5, max = 25, value = 10),
-            sliderInput("rq3_min_emp", "Minimum national employment:",
-                        min = 0, max = 100000, value = 10000, step = 5000),
+            title = "Chart 4: TODO (e.g., Dumbbell Range Plot or Horizontal Bar Chart)",
+            status = "primary", solidHeader = TRUE, width = 6,
             plotOutput("chart_4", height = 330),
-            p(tags$b("Insight (RQ3): "), "The two rankings highlight different types of occupations. The dollar gap ranking features high-paying
-            roles like judges, securities and sales agents, and petroleum engineers, where the 90th percentile wage is around $200,000 or more, 
-            while the 10th percentile wage ranges from $45,000 to $80,000. In contrast, the spread ratio ranking focuses on creative and 
-            media occupations such as legislators and fashion designers, where top earners can make several times more than bottom earners, 
-            despite a smaller dollar gap. Only four occupations appear in both rankings: judges, producers and directors, securities sales 
-            agents, and postsecondary business teachers. The answer to Research Question 3 depends on whether income inequality is measured
-            in dollar amounts or relative terms. The gaps reflect variations influenced by experience, employer, and location, with only 
-            occupations having at least 10,000 workers included in the rankings.", 
-            style = "margin-top: 8px; color: #4a5568;")
+            p(tags$b("Insight: "), "TODO: Write your plain-English insight for Chart 4.", style = "margin-top: 8px; color: #4a5568;")
           ),
           box(
-            title = "Chart 5: TODO (e.g., Scatter / Bubble Plot or State Density)",
+            title = "Chart 5: Job Concentration vs. Pay Premium",
             status = "primary", solidHeader = TRUE, width = 6,
+            selectInput("sc_job", "Occupation:", choices = sort(rq4_jobs),
+                        selected = "Software Developers"),
             plotOutput("chart_5", height = 330),
-            p(tags$b("Insight: "), "TODO: Write your plain-English insight for Chart 5.", style = "margin-top: 8px; color: #4a5568;")
+            p(tags$b("Insight: "), "Within an occupation, metros where the job is more concentrated tend to pay a higher premium for marketing managers, 
+              software developers, and accountants. Registered nurses show the opposite pattern, and mechanical engineers show no clear relationship.", 
+              style = "margin-top: 8px; color: #4a5568;")
           )
         ),
-
+        
         # Chart 6
         fluidRow(
           box(
@@ -894,10 +877,10 @@ ui <- dashboardPage(
             p(tags$b('Insight: '),
               'Among the default selections, San Francisco consistently shows positive pay premiums across all five occupations, with registered nurses earning approximately twice the national median wage. However, these wages are not adjusted for local living costs.',
               style = 'margin-top: 8px; color: #4a5568;')
-            )
           )
-        ),
-
+        )
+      ),
+      
       # =======================================================================
       # TAB 3: HYPOTHESIS TEST, LINEAR MODEL (lm) & LIVE PREDICTOR (Task 5)
       # TODO (STEP 5): Update labels & prediction inputs to match your lm()
@@ -909,36 +892,53 @@ ui <- dashboardPage(
           box(
             title = "Task 5A: Statistical Hypothesis Test (t.test, aov, chisq.test, or cor.test)",
             status = "warning", solidHeader = TRUE, width = 12,
-            p("TODO: State your H0 and H1 in plain English, show your test result, and explain what it means in everyday terms."),
-            tableOutput("hypothesis_test_table")
+            p(tags$b("Test: "), "Pearson correlation test for each of five occupations, alpha = 0.05."),
+            p(tags$b("H0: "), "Within an occupation, there is no correlation between job concentration and pay premium across metro areas."),
+            p(tags$b("H1: "), "Within an occupation, there is a correlation between job concentration and pay premium across metro areas."),
+            tableOutput("hypothesis_test_table"),
+            p(tags$b("Conclusion: "), "For 4 out of our 5 occupations our p-value is below 0.05, 
+              so we reject H0: job concentration does appear to be correlated with pay premium. 
+              The correlation is positive for marketing managers, software developers, and accountants, but negative for registered nurses. 
+              We found no significant correlation for mechanical engineers.")
           )
         ),
-
+        
         # Task 5B: Model Rationale & Goodness-of-Fit KPIs
         fluidRow(
           box(
             width = 12, status = "primary",
             h3("Task 5B: Linear Regression Model (lm) & Live Predictor", style = "margin-top: 0; font-weight: 600;"),
-            p("TODO: Explain why lm() is appropriate for your chosen variables and write your fitted equation here.", style = "color: #4a5568;")
+            p(tags$b("Target: "), "metro pay premium (%), meaning how far a metro's median wage is above or below the national median for the same occupation."),
+            p(tags$b("Predictors: "), "log2(location quotient), occupation, and their interaction (each additional unit of log2 LQ representing job concentration doubled)."),
+            p(tags$b("Why lm(): "), "pay premium is continuous, and Chart 5 shows roughly straight-line relationships within each occupation. 
+      The slope's sign differs by occupation (negative for nurses), so we let each occupation have its own slope instead of forcing one pooled line. 
+      The sample is metros with at least 500 workers in our five occupations."),
+            p(tags$b("Equation: "), "pay_premium = β0 + β1 × log2(LQ) + occupation effects + interaction effects + ε", style = "font-family: monospace;"),
+            p(tags$b("F-statistic: "), "The F-test checks whether the model as a whole explains pay premium better than a model with no predictors (just the average).
+      H0: all slopes are zero, so job concentration and occupation tell us nothing about pay premium. H1: at least one slope is not zero. The p-value on the 
+      F-statistic card is below 0.05, so we reject H0: the model explains significantly more than one with just the intercept. This only says the model is useful overall, not that it
+      is strong. The adjusted R² of 0.106 shows it explains about 10.6% of the variation.")
           )
         ),
-
+        
         div(
           class = "kpi-row",
           valueBoxOutput("kpi_r2", width = NULL),
           valueBoxOutput("kpi_n", width = NULL),
           valueBoxOutput("kpi_fstat", width = NULL)
         ),
-
+        
         # Live Prediction Inputs + Benchmark Plot
         fluidRow(
           box(
             title = "Enter Values for Live Prediction (predict())",
             status = "primary", solidHeader = TRUE, width = 4,
             # TODO: Replace these controls with the exact predictors in your lm()
-            selectInput("pred_industry", "Category / Sector", choices = filter_choices),
-            numericInput("pred_estabs", "Number of Establishments", value = 200, min = 1, max = 50000),
-            sliderInput("pred_wpe", "Workers per Establishment", min = 2, max = 250, value = 25)
+            selectInput("pred_job", "Occupation", choices = sort(rq4_jobs)),
+            sliderInput("pred_lq", "Location Quotient (job concentration)",
+                        min = 0.25, max = 4, value = 1, step = 0.05),
+            p("LQ = 1 means the metro has the national-average share of this job; 2 means twice the average.",
+              style = "font-size: 12px; color: #4a5568;")
           ),
           box(
             title = "Live Prediction & Benchmark Comparison",
@@ -947,7 +947,7 @@ ui <- dashboardPage(
             tableOutput("pred_table")
           )
         ),
-
+        
         # Coefficient Table + Trend & Residual Diagnostics
         fluidRow(
           box(
@@ -956,19 +956,27 @@ ui <- dashboardPage(
             tableOutput("lm_coef_table")
           )
         ),
-
+        
         fluidRow(
           box(
             title = "Linear Trend Plot (geom_smooth(method = 'lm'))",
             status = "primary", solidHeader = TRUE, width = 6,
             plotOutput("lm_trend_plot", height = 330),
-            p(tags$b("Insight: "), "TODO: Interpret the direction and strength of your linear relationship.", style = "margin-top: 8px; color: #4a5568;")
+            p(tags$b("Insight: "), "Pay premium rises with job concentration for Accountants and Auditors, Marketing Managers, and Software Developers, 
+              with Marketing Managers showing the strongest linear relationship. Mechanical Engineers show a nearly flat line, consistent with our hypothesis 
+              test finding no significant correlation between our predictor and response variables. Registered Nurses show a negative relationship: metros where nursing is more concentrated tend to 
+              pay a lower premium relative to the national median. The model's adjusted R² is 0.106, so job concentration and occupation together explain about 
+              10.6% of the variation in pay premium across metros. The wide scatter around each line shows that other covariates also matter.", style = "margin-top: 8px; color: #4a5568;")
           ),
           box(
             title = "Residual Diagnostic Plot (Residuals vs. Fitted)",
             status = "primary", solidHeader = TRUE, width = 6,
             plotOutput("lm_resid_plot", height = 330),
-            p(tags$b("Diagnostics & Limitations: "), "TODO: Comment on linearity, spread, outliers, and omitted variables.", style = "margin-top: 8px; color: #4a5568;")
+            p(tags$b("Diagnostics & Limitations: "), "Residuals are scattered roughly evenly around the zero line with no strong trend, 
+  so a straight-line fit is reasonable within each occupation. However, the model explains only about 10.6% of the variation in pay premium (adjusted R² = 0.106),
+  so individual metro predictions are imprecise. In the fitted range of roughly -10% to 0%, a few metros have unusually large residuals, meaning their actual pay premium differs sharply from what the model predicts.
+  Limitations: wages are not adjusted for local cost of living, the model covers only five occupations and metros with at least 500 workers, 
+  and omitted factors such as industry mix, education levels, and metro size likely drive much of the remaining variation.", style = "margin-top: 8px; color: #4a5568;")
           )
         )
       )
@@ -979,59 +987,59 @@ ui <- dashboardPage(
 # ==============================================================================
 # TODO (STEP 6): FILL IN YOUR SERVER LOGIC (REACTIVES, CHARTS, TABLES, PREDICT)
 # ==============================================================================
- server <- function(input, output, session) {
-   
-   # --- TAB 1 OUTPUTS (Overview & Data Audit) -------------------------------
-   
-   output$kpi_overview_1 <- renderValueBox({
-     valueBox(
-       value = format(kpi_occupations, big.mark = ","),
-       subtitle = "Detailed Occupations",
-       color = "light-blue",
-       width = NULL
-     )
-   })
-   
-   output$kpi_overview_2 <- renderValueBox({
-     valueBox(
-       value = format(kpi_metros, big.mark = ","),
-       subtitle = "Metropolitan Areas",
-       color = "teal",
-       width = NULL
-     )
-   })
-   
-   output$kpi_overview_3 <- renderValueBox({
-     valueBox(
-       value = format(kpi_comparisons, big.mark = ","),
-       subtitle = "Valid Metro–Occupation Wage Comparisons",
-       color = "purple",
-       width = NULL
-     )
-   })
-   
-   output$audit_table <- renderTable({
-     audit_table %>%
-       rename(
-         `Audit Check` = check,
-         Count = count,
-         `Cleaning Decision` = decision
-       )
-   }, striped = TRUE, width = "100%")
-   
-   output$features_table <- renderTable({
-     feature_table %>%
-       rename(
-         Feature = variable,
-         Formula = formula,
-         Meaning = interpretation
-       )
-   }, striped = TRUE, width = "100%")
-
+server <- function(input, output, session) {
+  
+  # --- TAB 1 OUTPUTS (Overview & Data Audit) -------------------------------
+  
+  output$kpi_overview_1 <- renderValueBox({
+    valueBox(
+      value = format(kpi_occupations, big.mark = ","),
+      subtitle = "Detailed Occupations",
+      color = "light-blue",
+      width = NULL
+    )
+  })
+  
+  output$kpi_overview_2 <- renderValueBox({
+    valueBox(
+      value = format(kpi_metros, big.mark = ","),
+      subtitle = "Metropolitan Areas",
+      color = "teal",
+      width = NULL
+    )
+  })
+  
+  output$kpi_overview_3 <- renderValueBox({
+    valueBox(
+      value = format(kpi_comparisons, big.mark = ","),
+      subtitle = "Valid Metro–Occupation Wage Comparisons",
+      color = "purple",
+      width = NULL
+    )
+  })
+  
+  output$audit_table <- renderTable({
+    audit_table %>%
+      rename(
+        `Audit Check` = check,
+        Count = count,
+        `Cleaning Decision` = decision
+      )
+  }, striped = TRUE, width = "100%")
+  
+  output$features_table <- renderTable({
+    feature_table %>%
+      rename(
+        Feature = variable,
+        Formula = formula,
+        Meaning = interpretation
+      )
+  }, striped = TRUE, width = "100%")
+  
   # --- TAB 2 OUTPUTS (Interactive Explorer, Task 3 & 6+ Charts) --------------
   # TODO: Create a reactive() that filters your cleaned dataset using input$selected_industry / input$min_emp
   # filtered_data <- reactive({ ... })
-
+  
   output$kpi_total_emp <- renderValueBox({
     # TODO: Compute a dynamic summary KPI from your reactive filtered dataset
     valueBox("TODO", "Active Selection KPI 1", color = "light-blue", width = NULL)
@@ -1044,7 +1052,7 @@ ui <- dashboardPage(
     # TODO (Task 3): Compute your unweighted geographic median here
     valueBox("TODO", "Unweighted Median (Task 3)", color = "purple", width = NULL)
   })
-
+  
   output$task3_table <- renderTable({
     req(input$geo_jobs)
     
@@ -1125,37 +1133,10 @@ ui <- dashboardPage(
       theme(legend.position = 'bottom')
   }, res = 96)
   
-
+  
   # TODO: Replace each placeholder_plot(...) below with your real ggplot2 charts!
-  output$chart_1 <- renderPlot({
-    d <- national_clean |>
-      filter(!is.na(a_median), !is.na(tot_emp), tot_emp >= input$rq1_min_emp)
-    d <- if (input$rq1_dir == "high") {
-      slice_max(d, a_median, n = input$rq1_n, with_ties = FALSE)
-    } else {
-      slice_min(d, a_median, n = input$rq1_n, with_ties = FALSE)
-    }
-    ggplot(d, aes(x = a_median, y = reorder(occ_title, a_median))) +
-      geom_col(fill = "steelblue") +
-      scale_x_continuous(labels = scales::label_dollar()) +
-      labs(title = "National Median Annual Wage by Occupation",
-           x = "Annual Median Wage ($)", y = NULL,
-           caption = "Source: BLS OEWS") +
-      theme_bls()
-  }, res = 96)
-  
-  output$chart_2 <- renderPlot({
-    national_clean |>
-      filter(valid_percentiles) |>
-      ggplot(aes(x = .data[[input$rq3_metric]])) +
-      geom_histogram(bins = input$rq3_bins, fill = "steelblue", color = "white") +
-      labs(title = "Distribution of Wage Gaps Across Occupations",
-           x = names(which(c("Spread ratio (90th / 10th)" = "spread_ratio",
-                             "Dollar gap ($)" = "dollar_gap") == input$rq3_metric)),
-           y = "Number of occupations", caption = "Source: BLS OEWS") +
-      theme_bls()
-  }, res = 96)
-  
+  output$chart_1 <- renderPlot({ placeholder_plot("TODO: Add Chart 1 (e.g., Violin + Boxplot + Weighted Mean)") }, res = 96)
+  output$chart_2 <- renderPlot({ placeholder_plot("TODO: Add Chart 2 (e.g., Indexed Line or Histogram + Density)") }, res = 96)
   output$chart_3 <- renderPlot({
     req(input$geo_jobs)
     geo_data |>
@@ -1175,23 +1156,27 @@ ui <- dashboardPage(
       ) +
       theme_minimal()
   }, res = 96)  
-  
-  output$chart_4 <- renderPlot({
-    d <- national_clean |>
-      filter(valid_percentiles, !is.na(tot_emp), tot_emp >= input$rq3_min_emp) |>
-      slice_max(.data[[input$rq3_rank]], n = input$rq3_n, with_ties = FALSE)
-    ggplot(d, aes(y = reorder(occ_title, .data[[input$rq3_rank]]))) +
-      geom_segment(aes(x = a_pct10, xend = a_pct90), color = "gray60", linewidth = 1) +
-      geom_point(aes(x = a_pct10, color = "10th percentile"), size = 3) +
-      geom_point(aes(x = a_pct90, color = "90th percentile"), size = 3) +
-      scale_x_continuous(labels = scales::label_dollar()) +
-      labs(title = "Widest Wage Gaps: 10th vs. 90th Percentile",
-           x = "Annual Wage ($)", y = NULL, color = NULL,
-           caption = "Source: BLS OEWS") +
-      theme_bls()
+  output$chart_4 <- renderPlot({ placeholder_plot("TODO: Add Chart 4 (e.g., Dumbbell Range or Horizontal Bar Chart)") }, res = 96)
+  output$chart_5 <- renderPlot({
+    req(input$sc_job)
+    rq4_data |>
+      filter(occ_title == input$sc_job) |>
+      ggplot(aes(x = loc_quotient, y = pay_premium)) +
+      geom_point(aes(size = tot_emp), alpha = 0.5, color = 'steelblue') +
+      #one dot per metro, with the size depending on employment
+      geom_smooth(method = 'lm', se = FALSE, color = 'firebrick') +
+      geom_hline(yintercept = 0, linetype = 'dashed') +
+      scale_x_continuous(trans = 'log2') +
+      labs(
+        title = 'Job Concentration vs. Pay Premium',
+        subtitle = 'Each point is one metropolitan area',
+        x = 'Location Quotient (log2 scale)',
+        y = 'Pay Premium (%)',
+        size = 'Employment',
+        caption = 'Source: BLS Occupational Employment and Wage Statistics'
+      ) +
+      theme_minimal()
   }, res = 96)
-  
-  output$chart_5 <- renderPlot({ placeholder_plot("TODO: Add Chart 5 (e.g., Scatter / Bubble Plot or State Density)") }, res = 96)
   output$chart_6 <- renderPlot({
     req(input$geo_jobs, input$geo_metros)
     
@@ -1225,15 +1210,20 @@ ui <- dashboardPage(
   
   # --- TAB 3A OUTPUT: STATISTICAL HYPOTHESIS TEST (Task 5A) ------------------
   output$hypothesis_test_table <- renderTable({
-    # TODO: Replace with your real t.test(), aov(), chisq.test(), or cor.test() results
-    tibble(
-      Test = "TODO: Your Module 18 Test",
-      `H0 vs. H1` = "TODO: State H0 and H1 in plain English",
-      `Statistic & p-value` = "TODO",
-      `Plain-English Conclusion` = "TODO: Explain what the p-value means in everyday terms"
+  rq4_tests |>
+    transmute(
+      Occupation = occ_title,
+      'Sample Size' = n,
+      Correlation = sprintf("%.3f", estimate),
+      #correlation
+      't-stat' = sprintf("%.2f", statistic),
+      #t-stat
+      `p-value` = format.pval(p.value, digits = 3, eps = 0.001),
+      Decision = if_else(p.value < 0.05, "Reject H0", "Fail to reject H0")
+      #decide whether or not we reject H0
     )
   }, striped = TRUE, width = "100%")
-
+  
   # ============================================================================
   # TODO (STEP 7 - LAST, AFTER EDA): MODEL BUILDING (lm()), DIAGNOSTICS & PREDICT
   # ============================================================================
@@ -1247,30 +1237,143 @@ ui <- dashboardPage(
   #   my_lm_tidy   <- broom::tidy(my_lm)
   #   my_lm_aug    <- broom::augment(my_lm, data = your_clean_df)
   # --- YOUR CODE HERE (STEP 7: Fit lm() Model) --------------------------------
-
-
-  # --- END STEP 7 -------------------------------------------------------------
-
-  output$kpi_r2    <- renderValueBox({ valueBox("TODO", "Adjusted R² (from broom::glance)", color = "light-blue", width = NULL) })
-  output$kpi_n     <- renderValueBox({ valueBox("TODO", "Model Sample Size (N)", color = "teal", width = NULL) })
-  output$kpi_fstat <- renderValueBox({ valueBox("TODO", "F-Statistic & p-value", color = "green", width = NULL) })
-
+  # --- STEP 7: Fit lm() ONCE (outside reactive) -------------------------------
+  model_data <- rq4_data |>
+    mutate(
+      log2_lq   = log2(loc_quotient),
+      occ_title = factor(occ_title, levels = sort(rq4_jobs))
+    )
+  
+  pay_lm     <- lm(pay_premium ~ log2_lq * occ_title, data = model_data)
+  pay_glance <- broom::glance(pay_lm)
+  pay_tidy   <- broom::tidy(pay_lm)
+  pay_aug    <- broom::augment(pay_lm, data = model_data)
+  ref_job    <- levels(model_data$occ_title)[1]   # reference occupation (alphabetical first)
+  
+  # --- KPI cards --------------------------------------------------------------
+  output$kpi_r2 <- renderValueBox({
+    valueBox(sprintf("%.3f", pay_glance$adj.r.squared),
+             sprintf("Adjusted R² (R² = %.3f)", pay_glance$r.squared),
+             color = "light-blue", width = NULL)
+  })
+  output$kpi_n <- renderValueBox({
+    valueBox(format(pay_glance$nobs, big.mark = ","),
+             "Model Sample Size (N metro-occupation pairs)",
+             color = "teal", width = NULL)
+  })
+  output$kpi_fstat <- renderValueBox({
+    valueBox(sprintf("F = %.1f", pay_glance$statistic),
+             paste0("p-value ", format.pval(pay_glance$p.value, digits = 3, eps = 0.001)),
+             color = "green", width = NULL)
+  })
+  
+  # --- Coefficient table with plain-English meaning ---------------------------
+  base_slope <- pay_tidy$estimate[pay_tidy$term == "log2_lq"]
+  
   output$lm_coef_table <- renderTable({
-    # TODO: Return broom::tidy(my_lm) with plain-English slope interpretations
-    tibble(Term = "TODO", Estimate = "-", `p-value` = "-", `Plain-English Meaning` = "Run broom::tidy(my_lm) here")
+    pay_tidy |>
+      mutate(
+        name = str_remove(term, "^log2_lq:occ_title|^occ_title"),
+        Meaning = case_when(
+          term == "(Intercept)" ~ sprintf(
+            "Expected pay premium is %.2f percentage points for %s when LQ = 1 (national-average concentration).",
+            estimate, ref_job),
+          term == "log2_lq" ~ sprintf(
+            "Expected change in pay premium for %s: each time job concentration doubles, premium %s by %.2f percentage points, holding occupation constant.",
+            ref_job, ifelse(estimate >= 0, "rises", "falls"), abs(estimate)),
+          str_detect(term, "^log2_lq:") ~ sprintf(
+            "Slope difference: for %s, each doubling of concentration shifts premium %.2f points %s than for %s, giving %s a total slope of %.2f points per doubling.",
+            name, abs(estimate), ifelse(estimate >= 0, "more", "less"), ref_job, name, base_slope + estimate),
+          TRUE ~ sprintf(
+            "At LQ = 1, %s's expected premium is %.2f points %s than %s, holding concentration constant.",
+            name, abs(estimate), ifelse(estimate >= 0, "higher", "lower"), ref_job)
+        )
+      ) |>
+      transmute(
+        Term = term,
+        Estimate = sprintf("%.2f", estimate),
+        `Std. Error` = sprintf("%.2f", std.error),
+        `t-stat` = sprintf("%.2f", statistic),
+        `p-value` = format.pval(p.value, digits = 3, eps = 0.001),
+        `Plain-English Meaning` = Meaning
+      )
   }, striped = TRUE, width = "100%")
-
+  
+  # --- Live prediction (predict() inside reactive) ----------------------------
+  pred_ci <- reactive({
+    req(input$pred_job, input$pred_lq)
+    nd <- tibble(
+      log2_lq   = log2(input$pred_lq),
+      occ_title = factor(input$pred_job, levels = levels(model_data$occ_title))
+    )
+    as_tibble(predict(pay_lm, newdata = nd, interval = "confidence", level = 0.95))
+  })
+  
   output$pred_table <- renderTable({
-    # TODO: Build a 1-row newdata tibble from input$pred_* and call predict(my_lm, newdata, interval = "confidence")
-    tibble(Metric = c("Predicted Wage", "95% Confidence Interval", "Benchmark Comparison"),
-           Value  = c("TODO: call predict(my_lm, newdata)", "TODO", "TODO"))
+    p <- pred_ci()
+    job_avg <- mean(model_data$pay_premium[model_data$occ_title == input$pred_job])
+    tibble(
+      Metric = c("Predicted Pay Premium", "95% Confidence Interval",
+                 "Benchmark: National Median", "Benchmark: Avg. Premium for This Job"),
+      Value = c(
+        sprintf("%.1f%%", p$fit),
+        sprintf("%.1f%% to %.1f%%", p$lwr, p$upr),
+        paste0("0% (this metro would pay ",
+               ifelse(p$fit >= 0, "above", "below"), " the national median)"),
+        sprintf("%.1f%% (prediction is %.1f pts %s)", job_avg, abs(p$fit - job_avg),
+                ifelse(p$fit >= job_avg, "higher", "lower"))
+      )
+    )
   }, striped = TRUE, width = "100%")
-
-  output$pred_plot     <- renderPlot({ placeholder_plot("TODO: Plot industry distribution with vertical line at predicted wage") }, res = 96)
-  output$lm_trend_plot <- renderPlot({ placeholder_plot("TODO: Add scatter + geom_smooth(method = 'lm')") }, res = 96)
-  output$lm_resid_plot <- renderPlot({ placeholder_plot("TODO: Add Residuals vs. Fitted diagnostic plot (broom::augment)") }, res = 96)
- }
-
+  
+  output$pred_plot <- renderPlot({
+    req(input$pred_job)
+    p <- pred_ci()
+    d <- model_data |> filter(occ_title == input$pred_job)
+    ggplot(d, aes(log2_lq, pay_premium)) +
+      geom_point(alpha = 0.4, color = "steelblue") +
+      geom_smooth(method = "lm", se = FALSE, color = "firebrick") +
+      geom_hline(yintercept = 0, linetype = "dashed") +
+      geom_pointrange(
+        data = tibble(log2_lq = log2(input$pred_lq), fit = p$fit, lwr = p$lwr, upr = p$upr),
+        aes(x = log2_lq, y = fit, ymin = lwr, ymax = upr),
+        color = "darkorange", size = 1, inherit.aes = FALSE
+      ) +
+      labs(title = paste("Prediction for", input$pred_job),
+           subtitle = "Orange = your predicted premium with 95% CI; blue dots = actual metros",
+           x = "log2(Location Quotient)", y = "Pay Premium (%)",
+           caption = "Source: U.S. Bureau of Labor Statistics (OEWS)") +
+      theme_bls()
+  }, res = 96)
+  
+  # --- Trend + residual diagnostics ------------------------------------------
+  output$lm_trend_plot <- renderPlot({
+    ggplot(model_data, aes(log2_lq, pay_premium)) +
+      geom_point(alpha = 0.35, color = "steelblue") +
+      geom_smooth(method = "lm", se = TRUE, color = "firebrick") +
+      geom_hline(yintercept = 0, linetype = "dashed") +
+      facet_wrap(~ occ_title, scales = "free_y") +
+      labs(title = "Pay Premium vs. Job Concentration",
+           subtitle = "Each point is one metro; red line is the lm() fit per occupation",
+           x = "log2(Location Quotient)", y = "Pay Premium (%)",
+           caption = "Source: U.S. Bureau of Labor Statistics (OEWS)") +
+      theme_bls()
+  }, res = 96)
+  
+  output$lm_resid_plot <- renderPlot({
+    ggplot(pay_aug, aes(.fitted, .resid, color = occ_title)) +
+      geom_point(alpha = 0.5) +
+      geom_hline(yintercept = 0, linetype = "dashed") +
+      labs(title = "Residuals vs. Fitted Values",
+           subtitle = "Look for a random cloud around zero with even spread",
+           x = "Fitted Pay Premium (%)", y = "Residual (pct. points)", color = "Occupation",
+           caption = "Source: U.S. Bureau of Labor Statistics (OEWS)") +
+      theme_bls()
+  }, res = 96)
+  
+  
+  # --- END STEP 7 -------------------------------------------------------------
+}
 # ==============================================================================
 # 4. LAUNCH THE APP
 # ==============================================================================
