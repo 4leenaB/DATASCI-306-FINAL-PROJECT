@@ -444,15 +444,51 @@ ui <- dashboardPage(
       menuItem("Test, lm() & Predictor", tabName = "model",    icon = icon("calculator"))
     ),
     
-    # --- Sidebar Filters for Tab 2 (Charts) ---
-    # TODO (STEP 4A): Customize these inputs to match your chosen focus area & charts
+    # --- Geographic Analysis Filters for Tab 2 - Sean ---
     conditionalPanel(
       condition = "input.tabs == 'charts'",
       div(
         class = "sidebar-filter-card",
-        div(class = "sidebar-card-title", icon("sliders-h"), " Chart Filters"),
-        selectInput("selected_industry", "Category / Sector Filter", choices = filter_choices),
-        sliderInput("min_emp", "Minimum County Employment", min = 0, max = 5000, value = 50, step = 50)
+        div(class = 'sidebar-filter-card',
+            div(
+              class = 'sidebar-card-title',
+              icon('sliders-h'),
+              ' Geographic Analysis Filters'
+            ),
+            selectInput(
+              'geo_jobs',
+              'Select occupations:',
+              choices = sort(unique(geo_data$occ_title)),
+              selected = c(
+                'Software Developers',
+                'Registered Nurses',
+                'Accountants and Auditors',
+                'Mechanical Engineers',
+                'Marketing Managers'
+              ),
+              multiple = TRUE
+            ),
+            selectInput(
+              'geo_metros',
+              'Select metropolitan areas:',
+              choices = sort(unique(geo_data$area_title)),
+              selected = c(
+                'Ann Arbor, MI',
+                'Atlanta-Sandy Springs-Roswell, GA',
+                'Chicago-Naperville-Elgin, IL-IN',
+                'Detroit-Warren-Dearborn, MI',
+                'Los Angeles-Long Beach-Anaheim, CA',
+                'New York-Newark-Jersey City, NY-NJ',
+                'San Francisco-Oakland-Fremont, CA',
+                'Seattle-Tacoma-Bellevue, WA'
+              ),
+              multiple = TRUE
+            ),
+            p(
+              'Occupation selections control the KPI cards, boxplot, weighted wage comparison, and heatmap. Metropolitan area selections control the heatmap.',
+              style = 'font-size: 12px; color: #475569;'
+            )
+        )
       )
     ),
     
@@ -795,13 +831,13 @@ ui <- dashboardPage(
         fluidRow(
           box(
             title = "Chart 2: Distribution of Wage Gaps Across Occupations",
-            status = "primary", solidHeader = TRUE, width = 6,
+            status = "primary", solidHeader = TRUE, width = 12,
             selectInput("rq3_metric", "Gap measure:",
                         choices = c("Spread ratio (90th / 10th)" = "spread_ratio",
                                     "Dollar gap ($)" = "dollar_gap")),
             sliderInput("rq3_bins", "Number of bins:", min = 10, max = 80, value = 40),
             plotOutput("chart_2", height = 330),
-             p(tags$b("Insight (RQ3): "), "The distribution of wage gaps is right-skewed, 
+            p(tags$b("Insight (RQ3): "), "The distribution of wage gaps is right-skewed, 
               indicating that most occupations have small differences between the 
               annual wages of their 10th and 90th percentiles, while a few have much 
               larger gaps. Some occupations experience wage differences over $150,000, 
@@ -814,19 +850,6 @@ ui <- dashboardPage(
           box(
             title = 'Chart 3: Geographic Pay Differences by Occupation',
             status = 'primary', solidHeader = TRUE, width = 12,
-            selectInput(
-              'geo_jobs',
-              'Select occupations:',
-              choices = sort(unique(geo_data$occ_title)),
-              selected = c(
-                'Software Developers',
-                'Registered Nurses',
-                'Accountants and Auditors',
-                'Mechanical Engineers',
-                'Marketing Managers'
-              ),
-              multiple = TRUE
-            ),
             plotOutput('chart_3', height = 400),
             p(tags$b('Insight: '),
               'For the five default occupations, most metropolitan areas have median wages below the national median. However, geographic wage differences vary considerably across occupations.',
@@ -870,9 +893,9 @@ ui <- dashboardPage(
             plotOutput("chart_4", height = 330),
             p(tags$b("Insight (RQ3): "), "The two rankings highlight different types of occupations. The dollar gap ranking features high-paying
             roles like judges, securities and sales agents, and petroleum engineers, where the 90th percentile wage is around $200,000 or more, 
-            while the 10th percentile wage ranges from $45,000 to $80,000. In contrast, the spread ratio ranking focuses on creative and 
-            media occupations such as legislators and fashion designers, where top earners can make several times more than bottom earners, 
-            despite a smaller dollar gap. Only four occupations appear in both rankings: judges, producers and directors, securities sales 
+            while the 10th percentile wage ranges from $45,000 to $80,000. In contrast, the spread ratio ranking highlights a different mix of 
+            occupations, including legislators and fashion designers, where top earners can make several times more than bottom earners despite a 
+            smaller dollar gap. Only four occupations appear in both rankings: judges, producers and directors, securities sales 
             agents, and postsecondary business teachers. The answer to Research Question 3 depends on whether income inequality is measured
             in dollar amounts or relative terms. The gaps reflect variations influenced by experience, employer, and location, with only 
             occupations having at least 10,000 workers included in the rankings.", 
@@ -880,12 +903,12 @@ ui <- dashboardPage(
           ),
           box(
             title = "Chart 5: Job Concentration vs. Pay Premium",
-            status = "primary", solidHeader = TRUE, width = 6,
+            status = "primary", solidHeader = TRUE, width = 12,
             selectInput("sc_job", "Occupation:", choices = sort(rq4_jobs),
                         selected = "Software Developers"),
             plotOutput("chart_5", height = 330),
             p(tags$b("Insight: "), "Within an occupation, metros where the job is more concentrated tend to pay a higher premium for marketing managers, 
-              software developers, and accountants. Registered nurses show the opposite pattern, and mechanical engineers show no clear relationship.", 
+              software developers, and accountants. Registered nurses show the opposite pattern, while mechanical engineers show no clear relationship.", 
               style = "margin-top: 8px; color: #4a5568;")
           )
         ),
@@ -895,22 +918,6 @@ ui <- dashboardPage(
           box(
             title = 'Chart 6: Geographic Pay Premiums by Occupation',
             status = 'primary', solidHeader = TRUE, width = 12,
-            selectInput(
-              'geo_metros',
-              'Select metropolitan areas:',
-              choices = sort(unique(geo_data$area_title)),
-              selected = c(
-                'Ann Arbor, MI',
-                'Atlanta-Sandy Springs-Roswell, GA',
-                'Chicago-Naperville-Elgin, IL-IN',
-                'Detroit-Warren-Dearborn, MI',
-                'Los Angeles-Long Beach-Anaheim, CA',
-                'New York-Newark-Jersey City, NY-NJ',
-                'San Francisco-Oakland-Fremont, CA',
-                'Seattle-Tacoma-Bellevue, WA'
-              ),
-              multiple = TRUE
-            ),
             plotOutput('chart_6', height = 450),
             p(tags$b('Insight: '),
               'Among the default selections, San Francisco consistently shows positive pay premiums across all five occupations, with registered nurses earning approximately twice the national median wage. However, these wages are not adjusted for local living costs.',
@@ -934,10 +941,10 @@ ui <- dashboardPage(
             p(tags$b("H0: "), "Within an occupation, there is no correlation between job concentration and pay premium across metro areas."),
             p(tags$b("H1: "), "Within an occupation, there is a correlation between job concentration and pay premium across metro areas."),
             tableOutput("hypothesis_test_table"),
-            p(tags$b("Conclusion: "), "For 4 out of our 5 occupations our p-value is below 0.05, 
+            p(tags$b("Conclusion: "), "For 4 out of our 5 occupations, our p-value is below 0.05, 
               so we reject H0: job concentration does appear to be correlated with pay premium. 
               The correlation is positive for marketing managers, software developers, and accountants, but negative for registered nurses. 
-              We found no significant correlation for mechanical engineers.")
+              We found no significant correlation for mechanical engineers, indicated by the insignificant p-value (0.29303).")
           )
         ),
         
@@ -947,14 +954,14 @@ ui <- dashboardPage(
             width = 12, status = "primary",
             h3("Task 5B: Linear Regression Model (lm) & Live Predictor", style = "margin-top: 0; font-weight: 600;"),
             p(tags$b("Target: "), "metro pay premium (%), meaning how far a metro's median wage is above or below the national median for the same occupation."),
-            p(tags$b("Predictors: "), "log2(location quotient), occupation, and their interaction (each additional unit of log2 LQ representing job concentration doubled)."),
-            p(tags$b("Why lm(): "), "pay premium is continuous, and Chart 5 shows roughly straight-line relationships within each occupation. 
+            p(tags$b("Predictors: "), "log2(location quotient), occupation, and their interaction term (Note: each additional unit of log2 LQ representing job concentration doubled)."),
+            p(tags$b("Why lm(): "), "pay premium is a continuous variable, and Chart 5 shows roughly linear relationships within each occupation. 
       The slope's sign differs by occupation (negative for nurses), so we let each occupation have its own slope instead of forcing one pooled line. 
-      The sample is metros with at least 500 workers in our five occupations."),
+      The sample is of metros with at least 500 workers in our five occupations."),
             p(tags$b("Equation: "), "pay_premium = β0 + β1 × log2(LQ) + occupation effects + interaction effects + ε", style = "font-family: monospace;"),
             p(tags$b("F-statistic: "), "The F-test checks whether the model as a whole explains pay premium better than a model with no predictors (just the average).
-      H0: all slopes are zero, so job concentration and occupation tell us nothing about pay premium. H1: at least one slope is not zero. The p-value on the 
-      F-statistic card is below 0.05, so we reject H0: the model explains significantly more than one with just the intercept. This only says the model is useful overall, not that it
+      H0: all slopes (beside the intercept) are zero, so job concentration and occupation tell us nothing about pay premium. H1: at least one slope is not zero. The p-value for the 
+      F-statistic is below 0.05 (<0.001), so we reject H0: the model explains significantly more than one with just the intercept. This only says the model is useful overall, not that it
       is strong. The adjusted R² of 0.106 shows it explains about 10.6% of the variation.")
           )
         ),
@@ -998,17 +1005,17 @@ ui <- dashboardPage(
         fluidRow(
           box(
             title = "Linear Trend Plot (geom_smooth(method = 'lm'))",
-            status = "primary", solidHeader = TRUE, width = 6,
+            status = "primary", solidHeader = TRUE, width = 12,
             plotOutput("lm_trend_plot", height = 330),
             p(tags$b("Insight: "), "Pay premium rises with job concentration for Accountants and Auditors, Marketing Managers, and Software Developers, 
               with Marketing Managers showing the strongest linear relationship. Mechanical Engineers show a nearly flat line, consistent with our hypothesis 
               test finding no significant correlation between our predictor and response variables. Registered Nurses show a negative relationship: metros where nursing is more concentrated tend to 
               pay a lower premium relative to the national median. The model's adjusted R² is 0.106, so job concentration and occupation together explain about 
-              10.6% of the variation in pay premium across metros. The wide scatter around each line shows that other covariates also matter.", style = "margin-top: 8px; color: #4a5568;")
+              10.6% of the variation in pay premium across metros. The wide scatter around each line shows that other covariates also matter, as there may be some lurking variables.", style = "margin-top: 8px; color: #4a5568;")
           ),
           box(
             title = "Residual Diagnostic Plot (Residuals vs. Fitted)",
-            status = "primary", solidHeader = TRUE, width = 6,
+            status = "primary", solidHeader = TRUE, width = 12,
             plotOutput("lm_resid_plot", height = 330),
             p(tags$b("Diagnostics & Limitations: "), "Residuals are scattered roughly evenly around the zero line with no strong trend, 
   so a straight-line fit is reasonable within each occupation. However, the model explains only about 10.6% of the variation in pay premium (adjusted R² = 0.106),
@@ -1078,18 +1085,56 @@ server <- function(input, output, session) {
   # TODO: Create a reactive() that filters your cleaned dataset using input$selected_industry / input$min_emp
   # filtered_data <- reactive({ ... })
   
+  weighted_data <- reactive({
+    geo_data |>
+      filter(
+        occ_title %in% input$geo_jobs,
+        !is.na(a_mean),
+        !is.na(national_mean),
+        !is.na(tot_emp),
+        tot_emp > 0
+      )
+  })
+  
+  # KPI 1: Number of selected occupations
   output$kpi_total_emp <- renderValueBox({
-    # TODO: Compute a dynamic summary KPI from your reactive filtered dataset
-    valueBox("TODO", "Active Selection KPI 1", color = "light-blue", width = NULL)
+    valueBox(
+      n_distinct(weighted_data()$occ_title),
+      'Selected Occupations with Valid Wage Data',
+      color = 'light-blue',
+      width = NULL
+    )
   })
+  
+  # KPI 2: Employment-weighted mean wage
   output$kpi_weighted_avg <- renderValueBox({
-    # TODO (Task 3): Compute your weighted average here (e.g., employment-weighted wage or workplace size)
-    valueBox("TODO", "Weighted Average (Task 3)", color = "teal", width = NULL)
+    d <- weighted_data()
+    req(nrow(d) > 0)
+    
+    valueBox(
+      scales::dollar(
+        weighted.mean(d$a_mean, d$tot_emp),
+        accuracy = 1
+      ),
+      'Employment-Weighted Mean Wage (Selected Occupations)',
+      color = 'teal',
+      width = NULL
+    )
   })
+  
+  # KPI 3: Unweighted median wage
   output$kpi_unweighted_med <- renderValueBox({
-    # TODO (Task 3): Compute your unweighted geographic median here
-    valueBox("TODO", "Unweighted Median (Task 3)", color = "purple", width = NULL)
+    d <- weighted_data()
+    req(nrow(d) > 0)
+    
+    valueBox(
+      scales::dollar(median(d$a_mean), accuracy = 1),
+      'Unweighted Median Metro-Occupation Mean Wage',
+      color = 'purple',
+      width = NULL
+    )
   })
+  
   
   output$task3_table <- renderTable({
     req(input$geo_jobs)
@@ -1186,7 +1231,7 @@ server <- function(input, output, session) {
       scale_x_continuous(labels = scales::label_dollar()) +
       labs(title = "National Median Annual Wage by Occupation",
            x = "Annual Median Wage ($)", y = NULL,
-           caption = "Source: BLS OEWS") +
+           caption = 'Source: BLS Occupational Employment and Wage Statistics') +
       theme_bls()
   }, res = 96)
   
@@ -1198,7 +1243,7 @@ server <- function(input, output, session) {
       labs(title = "Distribution of Wage Gaps Across Occupations",
            x = names(which(c("Spread ratio (90th / 10th)" = "spread_ratio",
                              "Dollar gap ($)" = "dollar_gap") == input$rq3_metric)),
-           y = "Number of occupations", caption = "Source: BLS OEWS") +
+           y = "Number of occupations", caption = 'Source: BLS Occupational Employment and Wage Statistics') +
       theme_bls()
   }, res = 96)
   output$chart_3 <- renderPlot({
@@ -1231,7 +1276,7 @@ server <- function(input, output, session) {
       scale_x_continuous(labels = scales::label_dollar()) +
       labs(title = "Widest Wage Gaps: 10th vs. 90th Percentile",
            x = "Annual Wage ($)", y = NULL, color = NULL,
-           caption = "Source: BLS OEWS") +
+           caption = 'Source: BLS Occupational Employment and Wage Statistics') +
       theme_bls()
   }, res = 96)
   output$chart_5 <- renderPlot({
@@ -1287,18 +1332,18 @@ server <- function(input, output, session) {
   
   # --- TAB 3A OUTPUT: STATISTICAL HYPOTHESIS TEST (Task 5A) ------------------
   output$hypothesis_test_table <- renderTable({
-  rq4_tests |>
-    transmute(
-      Occupation = occ_title,
-      'Sample Size' = n,
-      Correlation = sprintf("%.3f", estimate),
-      #correlation
-      't-stat' = sprintf("%.2f", statistic),
-      #t-stat
-      `p-value` = format.pval(p.value, digits = 3, eps = 0.001),
-      Decision = if_else(p.value < 0.05, "Reject H0", "Fail to reject H0")
-      #decide whether or not we reject H0
-    )
+    rq4_tests |>
+      transmute(
+        Occupation = occ_title,
+        'Sample Size' = n,
+        Correlation = sprintf("%.3f", estimate),
+        #correlation
+        't-stat' = sprintf("%.2f", statistic),
+        #t-stat
+        `p-value` = format.pval(p.value, digits = 3, eps = 0.001),
+        Decision = if_else(p.value < 0.05, "Reject H0", "Fail to reject H0")
+        #decide whether or not we reject H0
+      )
   }, striped = TRUE, width = "100%")
   
   # ============================================================================
@@ -1359,7 +1404,7 @@ server <- function(input, output, session) {
             "Expected change in pay premium for %s: each time job concentration doubles, premium %s by %.2f percentage points, holding occupation constant.",
             ref_job, ifelse(estimate >= 0, "rises", "falls"), abs(estimate)),
           str_detect(term, "^log2_lq:") ~ sprintf(
-            "Slope difference: for %s, each doubling of concentration shifts premium %.2f points %s than for %s, giving %s a total slope of %.2f points per doubling.",
+            "For %s, each doubling of concentration shifts premium %.2f points %s than for %s, giving %s a total slope of %.2f points per doubling.",
             name, abs(estimate), ifelse(estimate >= 0, "more", "less"), ref_job, name, base_slope + estimate),
           TRUE ~ sprintf(
             "At LQ = 1, %s's expected premium is %.2f points %s than %s, holding concentration constant.",
@@ -1419,7 +1464,7 @@ server <- function(input, output, session) {
       labs(title = paste("Prediction for", input$pred_job),
            subtitle = "Orange = your predicted premium with 95% CI; blue dots = actual metros",
            x = "log2(Location Quotient)", y = "Pay Premium (%)",
-           caption = "Source: U.S. Bureau of Labor Statistics (OEWS)") +
+           caption = 'Source: BLS Occupational Employment and Wage Statistics') +
       theme_bls()
   }, res = 96)
   
@@ -1433,7 +1478,7 @@ server <- function(input, output, session) {
       labs(title = "Pay Premium vs. Job Concentration",
            subtitle = "Each point is one metro; red line is the lm() fit per occupation",
            x = "log2(Location Quotient)", y = "Pay Premium (%)",
-           caption = "Source: U.S. Bureau of Labor Statistics (OEWS)") +
+           caption = 'Source: BLS Occupational Employment and Wage Statistics') +
       theme_bls()
   }, res = 96)
   
@@ -1444,7 +1489,7 @@ server <- function(input, output, session) {
       labs(title = "Residuals vs. Fitted Values",
            subtitle = "Look for a random cloud around zero with even spread",
            x = "Fitted Pay Premium (%)", y = "Residual (pct. points)", color = "Occupation",
-           caption = "Source: U.S. Bureau of Labor Statistics (OEWS)") +
+           caption = 'Source: BLS Occupational Employment and Wage Statistics') +
       theme_bls()
   }, res = 96)
   
