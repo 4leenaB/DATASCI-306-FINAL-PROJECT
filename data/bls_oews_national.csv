@@ -11,20 +11,20 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-2000,"Advertising, Marketing, Promotions, Public Relations, and Sales Managers",minor,1122770,0.5,NA,NA,NA,NA,78.72,163740,0.3,35.25,48.43,69.48,98.52,NA,73320,100740,144530,204920,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-2010,Advertising and Promotions Managers,broad,21100,4.6,NA,NA,NA,NA,71.76,149270,2.3,30.29,41.34,61.04,85.85,NA,63000,85990,126960,178570,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-2011,Advertising and Promotions Managers,detailed,21100,4.6,NA,NA,NA,NA,71.76,149270,2.3,30.29,41.34,61.04,85.85,NA,63000,85990,126960,178570,NA,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-2020,Marketing and Sales Managers,broad,988680,0.6,NA,NA,NA,NA,79.35,165050,0.3,35.13,48.65,71.57,99.24,NA,73080,101200,148870,206410,NA,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-2020,Marketing and Sales Managers,broad,988680,0.6,NA,NA,NA,NA,79.34999999999998,165050,0.3,35.13,48.65,71.57,99.24,NA,73080,101200,148870,206410,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-2021,Marketing Managers,detailed,384980,0.8,NA,NA,NA,NA,82.46,171520,0.6,39.38,53.47,77.42,101.48,NA,81900,111210,161030,211080,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-2022,Sales Managers,detailed,603710,0.8,NA,NA,NA,NA,77.37,160930,0.5,32.17,46.11,66.38,96.87,NA,66910,95910,138060,201490,NA,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-2030,Public Relations and Fundraising Managers,broad,112980,1.1,NA,NA,NA,NA,74.49,154950,0.8,36.96,47.69,63.88,87.54,NA,76870,99190,132870,182080,NA,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-2030,Public Relations and Fundraising Managers,broad,112980,1.1,NA,NA,NA,NA,74.48999999999998,154950,0.8,36.96,47.69,63.88,87.54,NA,76870,99190,132870,182080,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-2032,Public Relations Managers,detailed,76060,1.3,NA,NA,NA,NA,78.61,163520,1.1,37.92,49.19,66.6,95.19,NA,78880,102300,138520,198000,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-2033,Fundraising Managers,detailed,36920,1.6,NA,NA,NA,NA,66.01,137290,0.8,35.43,44.66,59.36,80.01,104.16,73700,92880,123480,166420,216660,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3000,Operations Specialties Managers,minor,2669000,0.3,NA,NA,NA,NA,77.21,160590,0.2,37.79,49.54,67.46,93.98,NA,78600,103030,140330,195490,NA,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3000,Operations Specialties Managers,minor,2669000,0.3,NA,NA,NA,NA,77.20999999999998,160590,0.2,37.79,49.54,67.46,93.98,NA,78600,103030,140330,195490,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3010,Administrative Services and Facilities Managers,broad,395230,0.5,NA,NA,NA,NA,58.62,121920,0.3,30.74,39.59,51.39,68.1,90.51,63940,82360,106880,141650,188260,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3012,Administrative Services Managers,detailed,254140,0.7,NA,NA,NA,NA,60.59,126030,0.4,31.13,40.22,52.11,70.74,96.16,64740,83660,108390,147150,200010,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3013,Facilities Managers,detailed,141090,0.7,NA,NA,NA,NA,55.06,114520,0.4,30.07,38.54,50.33,65.22,83.21,62550,80150,104690,135650,173080,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3020,Computer and Information Systems Managers,broad,645970,0.6,NA,NA,NA,NA,90.38,187990,0.3,50.22,64.59,82.31,103.95,NA,104450,134350,171200,216220,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3021,Computer and Information Systems Managers,detailed,645970,0.6,NA,NA,NA,NA,90.38,187990,0.3,50.22,64.59,82.31,103.95,NA,104450,134350,171200,216220,NA,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3030,Financial Managers,broad,818620,0.7,NA,NA,NA,NA,86.76,180470,0.3,41.58,56.91,77.74,102.98,NA,86490,118360,161700,214210,NA,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3031,Financial Managers,detailed,818620,0.7,NA,NA,NA,NA,86.76,180470,0.3,41.58,56.91,77.74,102.98,NA,86490,118360,161700,214210,NA,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3030,Financial Managers,broad,818620,0.7,NA,NA,NA,NA,86.76,180470,0.3,41.58,56.91,77.73999999999998,102.98,NA,86490,118360,161700,214210,NA,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3031,Financial Managers,detailed,818620,0.7,NA,NA,NA,NA,86.76,180470,0.3,41.58,56.91,77.73999999999998,102.98,NA,86490,118360,161700,214210,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3050,Industrial Production Managers,broad,234380,0.6,NA,NA,NA,NA,62.11,129180,0.3,36.01,45.49,58.39,75.16,94.86,74900,94620,121440,156330,197310,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3051,Industrial Production Managers,detailed,234380,0.6,NA,NA,NA,NA,62.11,129180,0.3,36.01,45.49,58.39,75.16,94.86,74900,94620,121440,156330,197310,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-3060,Purchasing Managers,broad,81240,0.8,NA,NA,NA,NA,72.42,150630,0.3,41.1,51.65,67.07,84.36,105.35,85500,107430,139510,175460,219140,NA,NA
@@ -42,7 +42,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9013,"Farmers, Ranchers, and Other Agricultural Managers",detailed,5910,4.2,NA,NA,NA,NA,46.75,97240,1.8,24.85,32.68,42.3,55.38,75.26,51700,67970,87980,115200,156530,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9020,Construction Managers,broad,348330,1,NA,NA,NA,NA,57.53,119660,0.4,31.33,40.14,51.43,66.99,85.09,65160,83480,106980,139330,176990,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9021,Construction Managers,detailed,348330,1,NA,NA,NA,NA,57.53,119660,0.4,31.33,40.14,51.43,66.99,85.09,65160,83480,106980,139330,176990,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9030,Education and Childcare Administrators,broad,621000,0.4,NA,NA,NA,NA,52.63,109470,0.3,26.86,37.07,48.39,63.07,80.99,55880,77100,100650,131190,168460,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9030,Education and Childcare Administrators,broad,621000,0.4,NA,NA,NA,NA,52.63,109470,0.3,26.86,37.07,48.39,63.07,80.98999999999998,55880,77100,100650,131190,168460,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9031,"Education and Childcare Administrators, Preschool and Daycare",detailed,71620,1.8,NA,NA,NA,NA,30.12,62640,1,17.82,21.78,27.05,34.95,46.35,37060,45310,56270,72690,96400,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9032,"Education Administrators, Kindergarten through Secondary",detailed,319630,0.7,NA,NA,NA,NA,NA,113360,0.4,NA,NA,NA,NA,NA,72400,83840,104070,132550,165820,TRUE,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9033,"Education Administrators, Postsecondary",detailed,176420,0.3,NA,NA,NA,NA,59.83,124450,0.3,30.68,38.41,49.98,67.76,102.12,63820,79880,103960,140940,212420,NA,NA
@@ -58,8 +58,8 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9081,Lodging Managers,detailed,41350,2.7,NA,NA,NA,NA,37.24,77460,1.2,18.99,24.06,32.76,43.59,61.05,39490,50040,68130,90670,126990,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9110,Medical and Health Services Managers,broad,565840,0.5,NA,NA,NA,NA,66.22,137730,0.4,33.5,42.58,56.71,78.09,105.33,69680,88560,117960,162420,219080,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9111,Medical and Health Services Managers,detailed,565840,0.5,NA,NA,NA,NA,66.22,137730,0.4,33.5,42.58,56.71,78.09,105.33,69680,88560,117960,162420,219080,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9120,Natural Sciences Managers,broad,100870,1.6,NA,NA,NA,NA,83.41,173500,0.9,38.38,54.86,77.49,103.28,NA,79830,114110,161180,214820,NA,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9121,Natural Sciences Managers,detailed,100870,1.6,NA,NA,NA,NA,83.41,173500,0.9,38.38,54.86,77.49,103.28,NA,79830,114110,161180,214820,NA,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9120,Natural Sciences Managers,broad,100870,1.6,NA,NA,NA,NA,83.41,173500,0.9,38.38,54.86,77.48999999999998,103.28,NA,79830,114110,161180,214820,NA,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9121,Natural Sciences Managers,detailed,100870,1.6,NA,NA,NA,NA,83.41,173500,0.9,38.38,54.86,77.48999999999998,103.28,NA,79830,114110,161180,214820,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9130,Postmasters and Mail Superintendents,broad,13810,0,NA,NA,NA,NA,45.08,93760,0,39.15,41.9,44.58,47.88,52.47,81430,87150,92730,99590,109140,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9131,Postmasters and Mail Superintendents,detailed,13810,0,NA,NA,NA,NA,45.08,93760,0,39.15,41.9,44.58,47.88,52.47,81430,87150,92730,99590,109140,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,11-9140,"Property, Real Estate, and Community Association Managers",broad,296640,1.8,NA,NA,NA,NA,39.77,82720,3.4,18.92,23.81,32.07,46.04,67.81,39360,49530,66700,95760,141040,NA,NA
@@ -88,11 +88,11 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1051,Cost Estimators,detailed,219530,1.1,NA,NA,NA,NA,39.98,83160,0.6,22.27,28.77,37.05,47.9,61.85,46330,59830,77070,99630,128640,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1070,Human Resources Workers,broad,982460,0.5,NA,NA,NA,NA,38.88,80860,0.3,21.91,27.18,35.68,47.34,61.62,45560,56540,74220,98470,128180,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1071,Human Resources Specialists,detailed,917460,0.6,NA,NA,NA,NA,38.33,79730,0.3,21.85,26.86,35.05,46.77,60.84,45440,55870,72910,97270,126540,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1074,Farm Labor Contractors,detailed,410,28.3,NA,NA,NA,NA,24.96,51910,8.7,14.33,15.8,23.41,28,41.76,29800,32860,48690,58250,86860,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1074,Farm Labor Contractors,detailed,410,28.3,NA,NA,NA,NA,24.96,51910,8.699999999999998,14.33,15.8,23.41,28,41.76,29800,32860,48690,58250,86860,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1075,Labor Relations Specialists,detailed,64590,1.5,NA,NA,NA,NA,46.7,97130,1,23.98,32.54,44.95,59.18,73.77,49880,67670,93500,123090,153440,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1080,Logisticians and Project Management Specialists,broad,1241800,0.4,NA,NA,NA,NA,50.1,104210,0.4,27.66,35.7,47.15,62.07,78.21,57540,74260,98070,129100,162670,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1080,Logisticians and Project Management Specialists,broad,1241800,0.4,NA,NA,NA,NA,50.1,104210,0.4,27.66,35.7,47.15,62.07,78.20999999999998,57540,74260,98070,129100,162670,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1081,Logisticians,detailed,235640,1,NA,NA,NA,NA,42.12,87600,0.4,23.68,30.25,38.89,50.16,63.51,49260,62920,80880,104330,132110,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1082,Project Management Specialists,detailed,1006160,0.5,NA,NA,NA,NA,51.97,108100,0.4,28.77,36.99,48.44,63.3,79.71,59830,76950,100750,131660,165790,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1082,Project Management Specialists,detailed,1006160,0.5,NA,NA,NA,NA,51.97,108100,0.4,28.77,36.99,48.44,63.3,79.70999999999998,59830,76950,100750,131660,165790,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1110,Management Analysts,broad,893900,1.2,NA,NA,NA,NA,55.15,114710,3.3,28.71,36.91,48.65,64.01,83.72,59720,76770,101190,133140,174140,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1111,Management Analysts,detailed,893900,1.2,NA,NA,NA,NA,55.15,114710,3.3,28.71,36.91,48.65,64.01,83.72,59720,76770,101190,133140,174140,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,13-1120,"Meeting, Convention, and Event Planners",broad,134670,1.6,NA,NA,NA,NA,31.29,65090,1.1,17.3,21.93,28.58,37.09,48.71,35990,45610,59440,77150,101310,NA,NA
@@ -134,7 +134,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-0000,Computer and Mathematical Occupations,major,5192890,0.4,NA,NA,NA,NA,56.16,116810,0.3,26.01,36.71,50.89,70.51,86.59,54100,76350,105850,146650,180110,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1200,Computer Occupations,minor,4786660,0.4,NA,NA,NA,NA,56.14,116770,0.4,25.64,36.62,50.96,70.78,86.59,53340,76180,105990,147220,180110,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1210,Computer and Information Analysts,broad,677230,0.9,NA,NA,NA,NA,55.83,116130,0.4,30.98,39.69,51.39,65.96,81.76,64450,82550,106890,137190,170060,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1211,Computer Systems Analysts,detailed,497800,0.9,NA,NA,NA,NA,53.83,111960,0.5,30.36,38.89,49.9,63.64,79.82,63160,80900,103790,132360,166030,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1211,Computer Systems Analysts,detailed,497800,0.9,NA,NA,NA,NA,53.83,111960,0.5,30.36,38.89,49.9,63.64,79.81999999999998,63160,80900,103790,132360,166030,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1212,Information Security Analysts,detailed,179430,2.1,NA,NA,NA,NA,61.41,127730,0.6,33.49,44.31,60.05,76.73,89.63,69660,92160,124910,159600,186420,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1220,Computer and Information Research Scientists,broad,38480,3.5,NA,NA,NA,NA,73.23,152310,1.1,38.78,49.38,67.74,87.12,111.6,80670,102710,140910,181210,232120,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1221,Computer and Information Research Scientists,detailed,38480,3.5,NA,NA,NA,NA,73.23,152310,1.1,38.78,49.38,67.74,87.12,111.6,80670,102710,140910,181210,232120,NA,NA
@@ -143,7 +143,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1232,Computer User Support Specialists,detailed,697210,0.9,NA,NA,NA,NA,31.25,64990,0.4,18.65,22.87,29.01,37.02,47.12,38780,47580,60340,77010,98010,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1240,Database and Network Administrators and Architects,broad,633540,1.2,NA,NA,NA,NA,55.69,115840,0.4,30.57,39.13,51.67,66.8,82.79,63580,81390,107480,138940,172190,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1241,Computer Network Architects,detailed,177010,1.5,NA,NA,NA,NA,65.33,135890,0.9,38.23,49.1,62.69,79.06,95.21,79520,102120,130390,164440,198030,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1242,Database Administrators,detailed,73180,3.4,NA,NA,NA,NA,51.65,107440,0.6,27.32,36.59,50.3,63.87,77.35,56820,76100,104620,132850,160890,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1242,Database Administrators,detailed,73180,3.4,NA,NA,NA,NA,51.65,107440,0.6,27.32,36.59,50.3,63.87,77.34999999999998,56820,76100,104620,132850,160890,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1243,Database Architects,detailed,64770,2.7,NA,NA,NA,NA,68.57,142620,1.1,39.24,51.88,65.37,81.48,100.96,81630,107900,135980,169480,209990,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1244,Network and Computer Systems Administrators,detailed,318570,1.1,NA,NA,NA,NA,48.65,101190,0.6,29,36.47,46.54,59.32,72.27,60320,75860,96800,123390,150320,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,15-1250,"Software and Web Developers, Programmers, and Testers",broad,2154370,0.6,NA,NA,NA,NA,65.34,135910,0.6,34.49,46.9,62.17,79.77,99.92,71740,97560,129320,165910,207830,NA,NA
@@ -190,7 +190,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,17-2061,Computer Hardware Engineers,detailed,75710,2.8,NA,NA,NA,NA,75.37,156770,1.1,41.07,55.53,74.53,89.12,107.61,85430,115500,155020,185380,223820,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,17-2070,Electrical and Electronics Engineers,broad,282740,1,NA,NA,NA,NA,60,124810,0.6,36.63,44.42,57.11,72.37,87.21,76190,92390,118780,150530,181390,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,17-2071,Electrical Engineers,detailed,188790,1.4,NA,NA,NA,NA,58.16,120980,0.7,35.9,42.11,53.8,68.09,84.36,74670,87590,111910,141630,175460,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,17-2072,"Electronics Engineers, Except Computer",detailed,93940,1.7,NA,NA,NA,NA,63.7,132500,0.6,38.17,47.56,61.34,78.85,95.7,79390,98920,127590,164000,199060,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,17-2072,"Electronics Engineers, Except Computer",detailed,93940,1.7,NA,NA,NA,NA,63.7,132500,0.6,38.17,47.56,61.34,78.84999999999998,95.7,79390,98920,127590,164000,199060,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,17-2080,Environmental Engineers,broad,37950,3.2,NA,NA,NA,NA,53.16,110570,0.9,31.23,38.71,50.08,62.9,77.84,64950,80510,104170,130830,161910,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,17-2081,Environmental Engineers,detailed,37950,3.2,NA,NA,NA,NA,53.16,110570,0.9,31.23,38.71,50.08,62.9,77.84,64950,80510,104170,130830,161910,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,17-2110,"Industrial Engineers, Including Health and Safety",broad,373440,0.6,NA,NA,NA,NA,52.05,108260,0.3,33.36,39.42,48.79,61.45,76.11,69390,81990,101490,127810,158310,NA,NA
@@ -238,7 +238,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-1021,Biochemists and Biophysicists,detailed,34520,3.6,NA,NA,NA,NA,55.56,115570,1.4,31.2,37.85,49.83,64.64,81.2,64890,78730,103650,134460,168900,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-1022,Microbiologists,detailed,19760,4,NA,NA,NA,NA,45.77,95200,0.9,24.63,30.73,41.98,58.05,72.43,51220,63920,87330,120750,150650,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-1023,Zoologists and Wildlife Biologists,detailed,16920,2.3,NA,NA,NA,NA,37.46,77920,0.6,23.19,28.06,35.03,43.55,54.5,48240,58360,72860,90590,113350,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-1029,"Biological Scientists, All Other",detailed,59710,1.9,NA,NA,NA,NA,48.29,100440,0.8,26.2,32.67,44.87,58.34,76.82,54500,67950,93330,121350,159780,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-1029,"Biological Scientists, All Other",detailed,59710,1.9,NA,NA,NA,NA,48.29,100440,0.8,26.2,32.67,44.87,58.34,76.81999999999998,54500,67950,93330,121350,159780,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-1030,Conservation Scientists and Foresters,broad,35250,2,NA,NA,NA,NA,35.77,74410,0.7,22.06,26.68,33.2,41.85,51.28,45880,55500,69060,87050,106660,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-1031,Conservation Scientists,detailed,25590,2.2,NA,NA,NA,NA,35.73,74310,0.7,21.76,25.57,32.67,42.3,51.79,45260,53190,67950,87980,107720,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-1032,Foresters,detailed,9650,4.3,NA,NA,NA,NA,35.9,74670,1.5,23.68,28.27,33.97,41.08,49.62,49240,58810,70660,85450,103220,NA,NA
@@ -263,10 +263,10 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-2090,Miscellaneous Physical Scientists,broad,22580,2.4,NA,NA,NA,NA,59.17,123070,1,29.8,39.64,56.71,74.47,92.25,61990,82450,117960,154900,191880,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-2099,"Physical Scientists, All Other",detailed,22580,2.4,NA,NA,NA,NA,59.17,123070,1,29.8,39.64,56.71,74.47,92.25,61990,82450,117960,154900,191880,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3000,Social Scientists and Related Workers,minor,279960,1.1,NA,NA,NA,NA,48.7,101290,0.6,25.89,33.8,44.66,60.03,75.94,53840,70310,92900,124860,157950,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3010,Economists,broad,15880,2.8,NA,NA,NA,NA,62.94,130910,1.4,29.97,39.55,55.5,79.82,102.27,62340,82260,115440,166030,212710,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3011,Economists,detailed,15880,2.8,NA,NA,NA,NA,62.94,130910,1.4,29.97,39.55,55.5,79.82,102.27,62340,82260,115440,166030,212710,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3020,Survey Researchers,broad,7720,8.2,NA,NA,NA,NA,35.32,73470,3.5,17.77,22.17,30.47,41.04,57.08,36950,46110,63380,85370,118730,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3022,Survey Researchers,detailed,7720,8.2,NA,NA,NA,NA,35.32,73470,3.5,17.77,22.17,30.47,41.04,57.08,36950,46110,63380,85370,118730,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3010,Economists,broad,15880,2.8,NA,NA,NA,NA,62.94,130910,1.4,29.97,39.55,55.5,79.81999999999998,102.27,62340,82260,115440,166030,212710,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3011,Economists,detailed,15880,2.8,NA,NA,NA,NA,62.94,130910,1.4,29.97,39.55,55.5,79.81999999999998,102.27,62340,82260,115440,166030,212710,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3020,Survey Researchers,broad,7720,8.199999999999998,NA,NA,NA,NA,35.32,73470,3.5,17.77,22.17,30.47,41.04,57.08,36950,46110,63380,85370,118730,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3022,Survey Researchers,detailed,7720,8.199999999999998,NA,NA,NA,NA,35.32,73470,3.5,17.77,22.17,30.47,41.04,57.08,36950,46110,63380,85370,118730,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3030,Psychologists,broad,154860,1.7,NA,NA,NA,NA,49.09,102100,0.9,26.38,34.2,45.34,60.74,75.64,54860,71140,94310,126340,157330,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3032,Industrial-Organizational Psychologists,detailed,1050,24.7,NA,NA,NA,NA,64.62,134400,11.6,24.94,38.84,52.81,95.27,107.97,51880,80790,109840,198170,224590,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,19-3033,Clinical and Counseling Psychologists,detailed,72190,2.8,NA,NA,NA,NA,51.37,106850,1.7,24.26,32.44,46.07,63.23,81.8,50470,67470,95830,131510,170150,NA,NA
@@ -341,7 +341,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,23-1020,"Judges, Magistrates, and Other Judicial Workers",broad,49670,1.2,NA,NA,NA,NA,61.63,128190,1.2,23.54,33.12,59.24,84.16,101.39,48950,68900,123220,175040,210890,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,23-1021,"Administrative Law Judges, Adjudicators, and Hearing Officers",detailed,16230,0.4,NA,NA,NA,NA,58.95,122620,0.3,27.39,36.98,55.4,77.55,98.07,56970,76920,115230,161290,203990,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,23-1022,"Arbitrators, Mediators, and Conciliators",detailed,7860,8.3,NA,NA,NA,NA,43.83,91170,11.7,22.21,28.86,32.55,48.56,64.18,46200,60030,67710,101010,133480,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,23-1023,"Judges, Magistrate Judges, and Magistrates",detailed,25580,0.8,NA,NA,NA,NA,68.8,143110,0.8,22.37,41.38,75.1,91.29,104.11,46520,86060,156210,189890,216540,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,23-1023,"Judges, Magistrate Judges, and Magistrates",detailed,25580,0.8,NA,NA,NA,NA,68.8,143110,0.8,22.37,41.38,75.09999999999998,91.29,104.11,46520,86060,156210,189890,216540,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,23-2000,Legal Support Workers,minor,462770,1.1,NA,NA,NA,NA,32.6,67810,0.9,18.89,23.05,29.3,37.83,48.53,39280,47950,60930,78680,100950,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,23-2010,Paralegals and Legal Assistants,broad,367220,1.3,NA,NA,NA,NA,31.98,66510,1,19.09,23.17,29.33,37.63,47.59,39710,48190,61010,78280,98990,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,23-2011,Paralegals and Legal Assistants,detailed,367220,1.3,NA,NA,NA,NA,31.98,66510,1,19.09,23.17,29.33,37.63,47.59,39710,48190,61010,78280,98990,NA,NA
@@ -449,7 +449,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-1000,Art and Design Workers,minor,681550,0.9,NA,NA,NA,NA,32.56,67730,1.3,15.4,18.24,25.57,38,56.5,32030,37950,53180,79040,117530,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-1010,Artists and Related Workers,broad,93390,2.2,NA,NA,NA,NA,53.25,110770,1.2,21.47,31.19,47.63,66.98,89.82,44670,64880,99060,139330,186820,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-1011,Art Directors,detailed,50370,2.9,NA,NA,NA,NA,61.59,128100,1.2,29.35,38.53,53.38,77.14,101.64,61060,80130,111040,160460,211410,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-1012,Craft Artists,detailed,4370,8.7,NA,NA,NA,NA,21.8,45340,2.8,10.88,15.07,18.5,25.04,31.66,22620,31350,38480,52070,65850,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-1012,Craft Artists,detailed,4370,8.699999999999998,NA,NA,NA,NA,21.8,45340,2.8,10.88,15.07,18.5,25.04,31.66,22620,31350,38480,52070,65850,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-1013,"Fine Artists, Including Painters, Sculptors, and Illustrators",detailed,10000,7.7,NA,NA,NA,NA,36.76,76450,5.4,12.7,19.11,29.12,43.09,67.62,26420,39740,60560,89630,140660,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-1014,Special Effects Artists and Animators,detailed,21280,7.2,NA,NA,NA,NA,52.94,110110,2.1,27.51,35.11,47.98,65.19,83.96,57220,73030,99800,135600,174630,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-1019,"Artists and Related Workers, All Other",detailed,7370,7.9,NA,NA,NA,NA,38.22,79490,3.3,16.21,21.52,34.98,54.05,64.03,33720,44760,72760,112420,133180,NA,NA
@@ -474,7 +474,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-2031,Dancers,detailed,9060,9.6,NA,NA,NA,NA,30.3,NA,4.9,13.96,16.83,23.97,37.43,53.66,NA,NA,NA,NA,NA,NA,TRUE
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-2032,Choreographers,detailed,3430,9.4,NA,NA,NA,NA,29.82,62020,3.3,15.91,19.04,26.73,34.23,45.24,33080,39600,55600,71190,94090,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-2040,"Musicians, Singers, and Related Workers",broad,50680,14.5,NA,NA,NA,NA,51.57,NA,6.9,18,24.99,38.76,59.99,100.11,NA,NA,NA,NA,NA,NA,TRUE
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-2041,Music Directors and Composers,detailed,12330,6,NA,NA,NA,NA,40.5,84230,3.3,16.82,22.75,30.61,46.44,75.49,34990,47330,63670,96590,157010,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-2041,Music Directors and Composers,detailed,12330,6,NA,NA,NA,NA,40.5,84230,3.3,16.82,22.75,30.61,46.44,75.48999999999998,34990,47330,63670,96590,157010,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-2042,Musicians and Singers,detailed,38350,20.3,NA,NA,NA,NA,55.13,NA,9.1,18.68,26.02,42.45,62.83,105.44,NA,NA,NA,NA,NA,NA,TRUE
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-2090,"Miscellaneous Entertainers and Performers, Sports and Related Workers",broad,23210,4.9,NA,NA,NA,NA,30.98,NA,5.8,12,16.12,20.99,34.65,60,NA,NA,NA,NA,NA,NA,TRUE
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,27-2091,"Disc Jockeys, Except Radio",detailed,8170,10,NA,NA,NA,NA,33.25,NA,11.6,10.65,15.13,20.59,38.69,95.5,NA,NA,NA,NA,NA,NA,TRUE
@@ -519,14 +519,14 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1029,"Dentists, All Other Specialists",detailed,5900,10.7,NA,NA,NA,NA,118.52,246530,8.5,36.23,83.07,108.54,NA,NA,75360,172780,225770,NA,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1030,Dietitians and Nutritionists,broad,76570,1.9,NA,NA,NA,NA,35.95,74770,0.5,23.48,29.45,35.5,40.96,48.92,48830,61260,73850,85200,101760,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1031,Dietitians and Nutritionists,detailed,76570,1.9,NA,NA,NA,NA,35.95,74770,0.5,23.48,29.45,35.5,40.96,48.92,48830,61260,73850,85200,101760,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1040,Optometrists,broad,41890,2.7,NA,NA,NA,NA,67.76,140940,1.3,33.68,49.67,64.82,78.71,97.7,70060,103310,134830,163710,203210,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1041,Optometrists,detailed,41890,2.7,NA,NA,NA,NA,67.76,140940,1.3,33.68,49.67,64.82,78.71,97.7,70060,103310,134830,163710,203210,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1040,Optometrists,broad,41890,2.7,NA,NA,NA,NA,67.76,140940,1.3,33.68,49.67,64.82,78.70999999999998,97.7,70060,103310,134830,163710,203210,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1041,Optometrists,detailed,41890,2.7,NA,NA,NA,NA,67.76,140940,1.3,33.68,49.67,64.82,78.70999999999998,97.7,70060,103310,134830,163710,203210,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1050,Pharmacists,broad,328870,0.9,NA,NA,NA,NA,65.97,137210,0.3,41.8,61.18,66.1,76.26,82.71,86930,127250,137480,158620,172040,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1051,Pharmacists,detailed,328870,0.9,NA,NA,NA,NA,65.97,137210,0.3,41.8,61.18,66.1,76.26,82.71,86930,127250,137480,158620,172040,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1070,Physician Assistants,broad,155540,2.1,NA,NA,NA,NA,65.82,136900,0.6,45.79,54.7,64.07,77,87.6,95240,113770,133260,160160,182200,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1071,Physician Assistants,detailed,155540,2.1,NA,NA,NA,NA,65.82,136900,0.6,45.79,54.7,64.07,77,87.6,95240,113770,133260,160160,182200,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1080,Podiatrists,broad,9520,7,NA,NA,NA,NA,78.83,163960,3,27.65,43.81,73.46,104.79,NA,57500,91130,152800,217960,NA,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1081,Podiatrists,detailed,9520,7,NA,NA,NA,NA,78.83,163960,3,27.65,43.81,73.46,104.79,NA,57500,91130,152800,217960,NA,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1080,Podiatrists,broad,9520,7,NA,NA,NA,NA,78.83,163960,3,27.65,43.81,73.45999999999998,104.79,NA,57500,91130,152800,217960,NA,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1081,Podiatrists,detailed,9520,7,NA,NA,NA,NA,78.83,163960,3,27.65,43.81,73.45999999999998,104.79,NA,57500,91130,152800,217960,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1120,Therapists,broad,777300,0.6,NA,NA,NA,NA,45.78,95220,0.3,29.71,37.11,45.68,52.23,62.53,61810,77190,95010,108640,130070,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1122,Occupational Therapists,detailed,152280,1.1,NA,NA,NA,NA,47.23,98240,0.4,32.25,38.7,47.28,53.11,62.42,67090,80490,98340,110460,129830,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1123,Physical Therapists,detailed,248630,1.1,NA,NA,NA,NA,49.23,102400,0.5,35.78,40.13,48.57,56.34,63.7,74420,83470,101020,117190,132500,NA,NA
@@ -544,8 +544,8 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1151,Nurse Anesthetists,detailed,50350,5.1,NA,NA,NA,NA,111.39,231700,1.6,65.98,89.96,107.31,NA,NA,137230,187110,223210,NA,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1160,Nurse Midwives,broad,8280,6.5,NA,NA,NA,NA,61.59,128110,1.6,35.9,50.13,61.92,70.44,85.11,74670,104260,128790,146520,177040,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1161,Nurse Midwives,detailed,8280,6.5,NA,NA,NA,NA,61.59,128110,1.6,35.9,50.13,61.92,70.44,85.11,74670,104260,128790,146520,177040,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1170,Nurse Practitioners,broad,307390,1.3,NA,NA,NA,NA,63.46,132000,0.5,47.1,52.86,62.12,71.91,81.71,97960,109940,129210,149570,169950,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1171,Nurse Practitioners,detailed,307390,1.3,NA,NA,NA,NA,63.46,132000,0.5,47.1,52.86,62.12,71.91,81.71,97960,109940,129210,149570,169950,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1170,Nurse Practitioners,broad,307390,1.3,NA,NA,NA,NA,63.46,132000,0.5,47.1,52.86,62.12,71.91,81.70999999999998,97960,109940,129210,149570,169950,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1171,Nurse Practitioners,detailed,307390,1.3,NA,NA,NA,NA,63.46,132000,0.5,47.1,52.86,62.12,71.91,81.70999999999998,97960,109940,129210,149570,169950,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1180,Audiologists,broad,14730,5.8,NA,NA,NA,NA,45.83,95320,1.6,29.77,36.75,44.29,52.56,62.42,61930,76440,92120,109330,129830,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1181,Audiologists,detailed,14730,5.8,NA,NA,NA,NA,45.83,95320,1.6,29.77,36.75,44.29,52.56,62.42,61930,76440,92120,109330,129830,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1210,Physicians,broad,727050,1,NA,NA,NA,NA,130.92,272320,2.1,34.87,66.57,NA,NA,NA,72540,138460,NA,NA,NA,NA,NA
@@ -553,7 +553,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1212,Cardiologists,detailed,18020,10.5,NA,NA,NA,NA,207.93,432490,3.2,57.68,110.63,NA,NA,NA,119970,230100,NA,NA,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1213,Dermatologists,detailed,10080,11.6,NA,NA,NA,NA,167.22,347810,5.1,56.99,82.94,NA,NA,NA,118540,172510,NA,NA,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1214,Emergency Medicine Physicians,detailed,33680,6.4,NA,NA,NA,NA,154.19,320700,2.9,55.14,87.06,NA,NA,NA,114680,181070,NA,NA,NA,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1215,Family Medicine Physicians,detailed,107950,3.1,NA,NA,NA,NA,123.47,256830,1.6,39.1,80.57,114.61,NA,NA,81330,167580,238380,NA,NA,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1215,Family Medicine Physicians,detailed,107950,3.1,NA,NA,NA,NA,123.47,256830,1.6,39.1,80.56999999999998,114.61,NA,NA,81330,167580,238380,NA,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1216,General Internal Medicine Physicians,detailed,66640,4.1,NA,NA,NA,NA,126.31,262710,3,33.7,65.02,113.63,NA,NA,70100,135240,236350,NA,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1217,Neurologists,detailed,7700,10.6,NA,NA,NA,NA,137.65,286310,4,40.14,67.77,NA,NA,NA,83500,140970,NA,NA,NA,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1218,Obstetricians and Gynecologists,detailed,19900,5.7,NA,NA,NA,NA,135.16,281130,4.1,45.55,90.45,NA,NA,NA,94750,188130,NA,NA,NA,NA,NA
@@ -570,7 +570,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1290,Miscellaneous Healthcare Diagnosing or Treating Practitioners,broad,258380,1.5,NA,NA,NA,NA,47.07,97910,1.4,31.11,38.4,45.64,50.6,60.98,64720,79880,94920,105250,126840,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1291,Acupuncturists,detailed,8440,19.5,NA,NA,NA,NA,43.15,89750,3.4,20.11,26,37.57,51.5,76.22,41840,54090,78140,107120,158540,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1292,Dental Hygienists,detailed,219070,2.1,NA,NA,NA,NA,45.14,93890,1.6,31.96,38.49,45.32,49.48,57.72,66470,80060,94260,102920,120060,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1299,"Healthcare Diagnosing or Treating Practitioners, All Other",detailed,30870,3.2,NA,NA,NA,NA,61.86,128680,1.8,31.35,40.07,54.68,77.57,93.27,65210,83350,113730,161350,194000,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-1299,"Healthcare Diagnosing or Treating Practitioners, All Other",detailed,30870,3.2,NA,NA,NA,NA,61.86,128680,1.8,31.35,40.07,54.68,77.56999999999998,93.27,65210,83350,113730,161350,194000,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-2000,Health Technologists and Technicians,minor,3124620,0.3,NA,NA,NA,NA,28.51,59310,0.2,17.49,20.5,26.09,34.38,42.09,36380,42650,54270,71510,87540,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-2010,Clinical Laboratory Technologists and Technicians,broad,343040,1,NA,NA,NA,NA,31.41,65320,0.3,18.28,22.39,29.75,38.46,47.11,38020,46580,61890,80010,97990,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,29-2010,Clinical Laboratory Technologists and Technicians,detailed,343040,1,NA,NA,NA,NA,31.41,65320,0.3,18.28,22.39,29.75,38.46,47.11,38020,46580,61890,80010,97990,NA,NA
@@ -640,7 +640,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,33-1000,Supervisors of Protective Service Workers,minor,390970,0.4,NA,NA,NA,NA,44.77,93120,0.2,23.07,29.84,41.85,56.44,69.53,47990,62060,87050,117400,144610,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,33-1010,First-Line Supervisors of Law Enforcement Workers,broad,206520,0.4,NA,NA,NA,NA,49.79,103570,0.2,26.97,35.54,47.66,60.83,76.66,56100,73910,99130,126530,159450,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,33-1011,First-Line Supervisors of Correctional Officers,detailed,53390,0.5,NA,NA,NA,NA,39.55,82260,0.2,24.2,27.35,36.69,49.13,60.18,50340,56890,76310,102190,125170,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,33-1012,First-Line Supervisors of Police and Detectives,detailed,153130,0.5,NA,NA,NA,NA,53.36,110990,0.2,29.98,38.91,50.95,64.19,79.35,62370,80940,105980,133520,165050,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,33-1012,First-Line Supervisors of Police and Detectives,detailed,153130,0.5,NA,NA,NA,NA,53.36,110990,0.2,29.98,38.91,50.95,64.19,79.34999999999998,62370,80940,105980,133520,165050,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,33-1020,First-Line Supervisors of Firefighting and Prevention Workers,broad,93680,0.9,NA,NA,NA,NA,46.65,97030,0.4,25.95,34.73,44.44,55.77,68.41,53970,72240,92430,115990,142300,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,33-1021,First-Line Supervisors of Firefighting and Prevention Workers,detailed,93680,0.9,NA,NA,NA,NA,46.65,97030,0.4,25.95,34.73,44.44,55.77,68.41,53970,72240,92430,115990,142300,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,33-1090,"Miscellaneous First-Line Supervisors, Protective Service Workers",broad,90770,1,NA,NA,NA,NA,31.4,65320,0.5,18.36,22.48,28.94,38.07,46.39,38200,46760,60190,79180,96480,NA,NA
@@ -804,7 +804,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,41-2022,Parts Salespersons,detailed,265060,1,NA,NA,NA,NA,20.38,42390,0.4,13.35,14.73,18,23.27,29.69,27770,30630,37440,48410,61750,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,41-2030,Retail Salespersons,broad,3800250,0.3,NA,NA,NA,NA,17.86,37150,0.2,12.31,14.01,16.62,18.2,23.05,25600,29140,34580,37850,47930,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,41-2031,Retail Salespersons,detailed,3800250,0.3,NA,NA,NA,NA,17.86,37150,0.2,12.31,14.01,16.62,18.2,23.05,25600,29140,34580,37850,47930,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,41-3000,"Sales Representatives, Services",minor,2287740,0.5,NA,NA,NA,NA,41.53,86380,0.5,17.98,22.89,30.87,48.08,76.82,37400,47620,64200,100010,159790,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,41-3000,"Sales Representatives, Services",minor,2287740,0.5,NA,NA,NA,NA,41.53,86380,0.5,17.98,22.89,30.87,48.08,76.81999999999998,37400,47620,64200,100010,159790,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,41-3010,Advertising Sales Agents,broad,97470,2.1,NA,NA,NA,NA,36.71,76350,1.6,16.09,21.63,29.55,43.96,64.2,33480,44980,61460,91430,133540,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,41-3011,Advertising Sales Agents,detailed,97470,2.1,NA,NA,NA,NA,36.71,76350,1.6,16.09,21.63,29.55,43.96,64.2,33480,44980,61460,91430,133540,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,41-3020,Insurance Sales Agents,broad,469480,1.1,NA,NA,NA,NA,39.19,81510,1.3,17.5,21.88,29.02,43.82,65.22,36390,45520,60370,91150,135660,NA,NA
@@ -1133,8 +1133,8 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,49-9069,"Precision Instrument and Equipment Repairers, All Other",detailed,9680,4.9,NA,NA,NA,NA,33.86,70420,1.2,21.41,25.04,32.25,39.44,48.43,44530,52090,67080,82030,100730,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,49-9070,"Maintenance and Repair Workers, General",broad,1531700,0.4,NA,NA,NA,NA,25.21,52430,0.2,16.28,18.77,23.38,29.67,36.59,33860,39050,48620,61710,76110,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,49-9071,"Maintenance and Repair Workers, General",detailed,1531700,0.4,NA,NA,NA,NA,25.21,52430,0.2,16.28,18.77,23.38,29.67,36.59,33860,39050,48620,61710,76110,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,49-9080,Wind Turbine Service Technicians,broad,11220,8.7,NA,NA,NA,NA,32.49,67580,1.4,23.61,28.32,30.09,36.37,42.35,49110,58910,62580,75640,88090,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,49-9081,Wind Turbine Service Technicians,detailed,11220,8.7,NA,NA,NA,NA,32.49,67580,1.4,23.61,28.32,30.09,36.37,42.35,49110,58910,62580,75640,88090,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,49-9080,Wind Turbine Service Technicians,broad,11220,8.699999999999998,NA,NA,NA,NA,32.49,67580,1.4,23.61,28.32,30.09,36.37,42.35,49110,58910,62580,75640,88090,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,49-9081,Wind Turbine Service Technicians,detailed,11220,8.699999999999998,NA,NA,NA,NA,32.49,67580,1.4,23.61,28.32,30.09,36.37,42.35,49110,58910,62580,75640,88090,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,49-9090,"Miscellaneous Installation, Maintenance, and Repair Workers",broad,363490,1.1,NA,NA,NA,NA,24.7,51380,0.4,15.61,18.31,22.58,28.7,37.13,32460,38080,46970,59700,77230,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,49-9091,"Coin, Vending, and Amusement Machine Servicers and Repairers",detailed,28260,3.8,NA,NA,NA,NA,23.33,48530,0.9,15.11,18.55,22.77,27.06,31.11,31420,38580,47350,56290,64720,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,49-9092,Commercial Divers,detailed,3430,12.6,NA,NA,NA,NA,37.55,78110,5.1,18.81,23.74,29.39,45.11,73.36,39130,49370,61130,93840,152580,NA,NA
@@ -1225,7 +1225,7 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,51-6031,Sewing Machine Operators,detailed,109590,1.9,NA,NA,NA,NA,17.64,36680,0.4,12.91,15,17.31,19.62,22.62,26860,31200,36000,40810,47060,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,51-6040,Shoe and Leather Workers,broad,10910,3.9,NA,NA,NA,NA,17.58,36560,1,12,14.27,17.53,20.64,23.01,24960,29690,36460,42930,47860,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,51-6041,Shoe and Leather Workers and Repairers,detailed,7640,5.9,NA,NA,NA,NA,17.44,36280,1.2,12.1,14.13,17.29,19.91,23.12,25170,29400,35950,41400,48090,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,51-6042,Shoe Machine Operators and Tenders,detailed,3270,8.7,NA,NA,NA,NA,17.9,37230,2,11.61,14.64,18.35,20.86,23.01,24160,30450,38160,43390,47860,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,51-6042,Shoe Machine Operators and Tenders,detailed,3270,8.699999999999998,NA,NA,NA,NA,17.9,37230,2,11.61,14.64,18.35,20.86,23.01,24160,30450,38160,43390,47860,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,51-6050,"Tailors, Dressmakers, and Sewers",broad,18540,5.3,NA,NA,NA,NA,20.64,42930,1.5,12.9,15.67,19.03,23.44,29.26,26830,32590,39590,48760,60850,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,51-6051,"Sewers, Hand",detailed,2240,11.8,NA,NA,NA,NA,16.74,34810,1.9,12.28,14.04,16.23,18.36,22.27,25530,29210,33760,38180,46320,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,51-6052,"Tailors, Dressmakers, and Custom Sewers",detailed,16290,5.7,NA,NA,NA,NA,21.18,44050,1.7,13.04,16.1,19.64,23.94,30.04,27110,33480,40860,49780,62490,NA,NA
@@ -1354,8 +1354,8 @@ area,area_title,area_type,prim_state,naics,naics_title,i_group,own_code,occ_code
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,53-5000,Water Transportation Workers,minor,77710,2.4,NA,NA,NA,NA,38.54,80150,1.2,17.77,23.13,31.97,48.63,66.96,36960,48100,66490,101140,139270,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,53-5010,Sailors and Marine Oilers,broad,31360,4.5,NA,NA,NA,NA,26.59,55320,1.8,16.03,18.49,23.85,31.43,39.37,33350,38450,49610,65370,81890,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,53-5011,Sailors and Marine Oilers,detailed,31360,4.5,NA,NA,NA,NA,26.59,55320,1.8,16.03,18.49,23.85,31.43,39.37,33350,38450,49610,65370,81890,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,53-5020,Ship and Boat Captains and Operators,broad,37770,2.6,NA,NA,NA,NA,45.67,95000,1.5,20.94,28.61,39.62,58.8,77.74,43560,59500,82400,122300,161690,NA,NA
-99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,53-5021,"Captains, Mates, and Pilots of Water Vessels",detailed,35390,2.7,NA,NA,NA,NA,46.95,97660,1.6,22.24,29.23,41.13,59.87,78.96,46260,60800,85540,124530,164230,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,53-5020,Ship and Boat Captains and Operators,broad,37770,2.6,NA,NA,NA,NA,45.67,95000,1.5,20.94,28.61,39.62,58.8,77.73999999999998,43560,59500,82400,122300,161690,NA,NA
+99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,53-5021,"Captains, Mates, and Pilots of Water Vessels",detailed,35390,2.7,NA,NA,NA,NA,46.95,97660,1.6,22.24,29.23,41.13,59.87,78.95999999999998,46260,60800,85540,124530,164230,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,53-5022,Motorboat Operators,detailed,2380,8,NA,NA,NA,NA,26.62,55370,2.3,15.37,19.16,24.94,32.93,39.58,31970,39860,51880,68490,82330,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,53-5030,Ship Engineers,broad,8580,3.6,NA,NA,NA,NA,50.77,105600,1.2,27.22,34.48,48.71,62.69,78.06,56620,71720,101320,130380,162370,NA,NA
 99,U.S.,1,US,000000,Cross-industry,cross-industry,1235,53-5031,Ship Engineers,detailed,8580,3.6,NA,NA,NA,NA,50.77,105600,1.2,27.22,34.48,48.71,62.69,78.06,56620,71720,101320,130380,162370,NA,NA

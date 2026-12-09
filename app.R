@@ -754,21 +754,44 @@ ui <- dashboardPage(
         # Chart 1 + Task 3 Summary Table
         fluidRow(
           box(
-            title = "Chart 1 (Task 3 - Weighted vs. Unweighted): e.g., Violin + Boxplot + Weighted Mean",
-            status = "primary", solidHeader = TRUE, width = 7,
-            plotOutput("chart_1", height = 340),
-            p(tags$b("Insight: "), "TODO: Explain what Chart 1 reveals and note your BLS US000 verification check.", style = "margin-top: 8px; color: #4a5568;")
+            title = "Chart 1: Highest and Lowest Median Wages by Occupation",
+            status = "primary", solidHeader = TRUE, width = 12,
+            fluidRow(
+              column(4, radioButtons("rq1_dir", "Show:",
+                                     choices = c("Highest paying" = "high", "Lowest paying" = "low"), inline = TRUE)),
+              column(4, sliderInput("rq1_n", "Number of occupations:", min = 5, max = 25, value = 10)),
+              column(4, sliderInput("rq1_min_emp", "Minimum national employment:",
+                                    min = 0, max = 100000, value = 10000, step = 5000))
+            ),
+            plotOutput("chart_1", height = 400),
+            p(tags$b("Insight (RQ1): "), "Among occupations with at least 10,000 workers, the highest national median wages
+              are in medical specialties, executive and management roles, and aviation. Family Medicine Physicians lead at 
+              about $240,000, and six of the top ten occupations exceed $200,000. Selecting 'Lowest paying' shows the bottom 
+              of the range, which is dominated by food service, retail, childcare, and entertainment service jobs, with medians 
+              of roughly $30,000 to $35,000. Thus, the top occupation earns about eight times the typical pay of the lowest, 
+              showing how widely typical earnings differ across occupations.", 
+              style = "margin-top: 8px; color: #4a5568;")
           ),
-          # DELETED 
         ),
 
         # Charts 2 & 3
         fluidRow(
           box(
-            title = "Chart 2: TODO (e.g., Indexed Line or Histogram + Density)",
+            title = "Chart 2: Distribution of Wage Gaps Across Occupations",
             status = "primary", solidHeader = TRUE, width = 6,
+            selectInput("rq3_metric", "Gap measure:",
+                        choices = c("Spread ratio (90th / 10th)" = "spread_ratio",
+                                    "Dollar gap ($)" = "dollar_gap")),
+            sliderInput("rq3_bins", "Number of bins:", min = 10, max = 80, value = 40),
             plotOutput("chart_2", height = 330),
-            p(tags$b("Insight: "), "TODO: Write your plain-English insight for Chart 2.", style = "margin-top: 8px; color: #4a5568;")
+            p(tags$b("Insight (RQ3): "), "The distribution of wage gaps is right-skewed, 
+              indicating that most occupations have small differences between the 
+              annual wages of their 10th and 90th percentiles, while a few have much 
+              larger gaps. Some occupations experience wage differences over $150,000, 
+              suggesting that most fields have moderate wage gaps, but certain areas 
+              face significant wage inequality. Comparing the spread ratio and the 
+              dollar gap reveals different aspects of this inequality.", 
+              style = "margin-top: 8px; color: #4a5568;")
           ),
           
           box(
@@ -819,10 +842,24 @@ ui <- dashboardPage(
         # Charts 4 & 5
         fluidRow(
           box(
-            title = "Chart 4: TODO (e.g., Dumbbell Range Plot or Horizontal Bar Chart)",
-            status = "primary", solidHeader = TRUE, width = 6,
+            title = "Chart 4: Widest Wage Gaps (10th vs. 90th Percentile)",
+            status = "primary", solidHeader = TRUE, width = 12,
+            radioButtons("rq3_rank", "Rank by:",
+                         choices = c("Dollar gap" = "dollar_gap", "Spread ratio" = "spread_ratio"),
+                         inline = TRUE),
+            sliderInput("rq3_n", "Number of occupations:", min = 5, max = 25, value = 10),
+            sliderInput("rq3_min_emp", "Minimum national employment:",
+                        min = 0, max = 100000, value = 10000, step = 5000),
             plotOutput("chart_4", height = 330),
-            p(tags$b("Insight: "), "TODO: Write your plain-English insight for Chart 4.", style = "margin-top: 8px; color: #4a5568;")
+            p(tags$b("Insight (RQ3): "), "The two rankings highlight different types of occupations. The dollar gap ranking features high-paying
+            roles like judges, securities and sales agents, and petroleum engineers, where the 90th percentile wage is around $200,000 or more, 
+            while the 10th percentile wage ranges from $45,000 to $80,000. In contrast, the spread ratio ranking focuses on creative and 
+            media occupations such as legislators and fashion designers, where top earners can make several times more than bottom earners, 
+            despite a smaller dollar gap. Only four occupations appear in both rankings: judges, producers and directors, securities sales 
+            agents, and postsecondary business teachers. The answer to Research Question 3 depends on whether income inequality is measured
+            in dollar amounts or relative terms. The gaps reflect variations influenced by experience, employer, and location, with only 
+            occupations having at least 10,000 workers included in the rankings.", 
+            style = "margin-top: 8px; color: #4a5568;")
           ),
           box(
             title = "Chart 5: TODO (e.g., Scatter / Bubble Plot or State Density)",
@@ -1090,8 +1127,35 @@ ui <- dashboardPage(
   
 
   # TODO: Replace each placeholder_plot(...) below with your real ggplot2 charts!
-  output$chart_1 <- renderPlot({ placeholder_plot("TODO: Add Chart 1 (e.g., Violin + Boxplot + Weighted Mean)") }, res = 96)
-  output$chart_2 <- renderPlot({ placeholder_plot("TODO: Add Chart 2 (e.g., Indexed Line or Histogram + Density)") }, res = 96)
+  output$chart_1 <- renderPlot({
+    d <- national_clean |>
+      filter(!is.na(a_median), !is.na(tot_emp), tot_emp >= input$rq1_min_emp)
+    d <- if (input$rq1_dir == "high") {
+      slice_max(d, a_median, n = input$rq1_n, with_ties = FALSE)
+    } else {
+      slice_min(d, a_median, n = input$rq1_n, with_ties = FALSE)
+    }
+    ggplot(d, aes(x = a_median, y = reorder(occ_title, a_median))) +
+      geom_col(fill = "steelblue") +
+      scale_x_continuous(labels = scales::label_dollar()) +
+      labs(title = "National Median Annual Wage by Occupation",
+           x = "Annual Median Wage ($)", y = NULL,
+           caption = "Source: BLS OEWS") +
+      theme_bls()
+  }, res = 96)
+  
+  output$chart_2 <- renderPlot({
+    national_clean |>
+      filter(valid_percentiles) |>
+      ggplot(aes(x = .data[[input$rq3_metric]])) +
+      geom_histogram(bins = input$rq3_bins, fill = "steelblue", color = "white") +
+      labs(title = "Distribution of Wage Gaps Across Occupations",
+           x = names(which(c("Spread ratio (90th / 10th)" = "spread_ratio",
+                             "Dollar gap ($)" = "dollar_gap") == input$rq3_metric)),
+           y = "Number of occupations", caption = "Source: BLS OEWS") +
+      theme_bls()
+  }, res = 96)
+  
   output$chart_3 <- renderPlot({
     req(input$geo_jobs)
     geo_data |>
@@ -1111,7 +1175,22 @@ ui <- dashboardPage(
       ) +
       theme_minimal()
   }, res = 96)  
-  output$chart_4 <- renderPlot({ placeholder_plot("TODO: Add Chart 4 (e.g., Dumbbell Range or Horizontal Bar Chart)") }, res = 96)
+  
+  output$chart_4 <- renderPlot({
+    d <- national_clean |>
+      filter(valid_percentiles, !is.na(tot_emp), tot_emp >= input$rq3_min_emp) |>
+      slice_max(.data[[input$rq3_rank]], n = input$rq3_n, with_ties = FALSE)
+    ggplot(d, aes(y = reorder(occ_title, .data[[input$rq3_rank]]))) +
+      geom_segment(aes(x = a_pct10, xend = a_pct90), color = "gray60", linewidth = 1) +
+      geom_point(aes(x = a_pct10, color = "10th percentile"), size = 3) +
+      geom_point(aes(x = a_pct90, color = "90th percentile"), size = 3) +
+      scale_x_continuous(labels = scales::label_dollar()) +
+      labs(title = "Widest Wage Gaps: 10th vs. 90th Percentile",
+           x = "Annual Wage ($)", y = NULL, color = NULL,
+           caption = "Source: BLS OEWS") +
+      theme_bls()
+  }, res = 96)
+  
   output$chart_5 <- renderPlot({ placeholder_plot("TODO: Add Chart 5 (e.g., Scatter / Bubble Plot or State Density)") }, res = 96)
   output$chart_6 <- renderPlot({
     req(input$geo_jobs, input$geo_metros)
@@ -1190,7 +1269,7 @@ ui <- dashboardPage(
   output$pred_plot     <- renderPlot({ placeholder_plot("TODO: Plot industry distribution with vertical line at predicted wage") }, res = 96)
   output$lm_trend_plot <- renderPlot({ placeholder_plot("TODO: Add scatter + geom_smooth(method = 'lm')") }, res = 96)
   output$lm_resid_plot <- renderPlot({ placeholder_plot("TODO: Add Residuals vs. Fitted diagnostic plot (broom::augment)") }, res = 96)
-}
+ }
 
 # ==============================================================================
 # 4. LAUNCH THE APP
